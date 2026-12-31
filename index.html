@@ -3,483 +3,392 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10100f">
-<title>TIMECRAFT — Build Your Own</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>TIMECRAFT — Build Your Time</title>
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+ }
+}
+</script>
 <style>
-:root {
-  --bg:#10100f;
-  --panel:#191917;
-  --line:#33332e;
-  --gold:#c6a66b;
-  --white:#f3f0e9;
-  --muted:#99978e;
-}
+:root{--bg:#090909;--panel:#121212;--gold:#c6a66a;--white:#f4f0e8;--muted:#858585}
 *{box-sizing:border-box}
-body {
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-}
-button,select{font:inherit}
-header {
-  height:76px;padding:0 6%;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--line);
-  position:sticky;top:0;background:#10100ff2;z-index:5;
-}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-mark {
-  width:37px;height:37px;border:1px solid var(--gold);
-  display:grid;place-items:center;color:var(--gold);
-  font-family:Georgia,serif;font-size:17px;
-}
-.logo-name{letter-spacing:5px;font-size:15px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252525}
+.logo{font-family:Georgia,serif;letter-spacing:5px;font-size:23px}
+.logo span{color:var(--gold)}
 nav{display:flex;gap:22px}
-nav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:1px}
-.hero{padding:65px 7% 35px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:10px}
-h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,70px);
-font-weight:400;margin:16px 0}
-.hero p{color:var(--muted);max-width:560px;line-height:1.8;font-size:14px}
-.tabs{display:flex;gap:8px;padding:0 7% 25px;flex-wrap:wrap}
-.tab {
-  border:1px solid var(--line);background:none;color:var(--muted);
-  padding:13px 19px;cursor:pointer;letter-spacing:1px;font-size:11px;
-}
-.tab.active{border-color:var(--gold);color:var(--gold)}
-.builder{padding:0 7% 65px;display:grid;
-grid-template-columns:1.1fr .9fr;gap:30px}
-.preview {
-  background:radial-gradient(ellipse at center,#30302b 0%,#181815 58%,#111110 100%);
-  border:1px solid var(--line);min-height:480px;
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;position:sticky;top:95px;padding:25px;
-}
-.watch{width:min(280px,75%);height:320px;position:relative;
-display:flex;align-items:center;justify-content:center}
-.strap {
-  position:absolute;width:100px;height:320px;border-radius:25px;
-  background:repeating-linear-gradient(90deg,#555 0,#777 4px,#555 8px);
-}
-.case {
-  position:absolute;width:225px;height:225px;border-radius:50%;
-  background:linear-gradient(135deg,#777,#222,#aaa,#333);
-  display:grid;place-items:center;z-index:2;
-  box-shadow:0 12px 35px #000;
-}
-.bezel {
-  width:205px;height:205px;border-radius:50%;
-  border:9px solid #aaa;background:#161616;
-  display:grid;place-items:center;
-}
-.dial {
-  width:175px;height:175px;border-radius:50%;
-  background:#101010;border:1px solid #777;
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;position:relative;
-  box-shadow:inset 0 0 25px #000;
-}
-.dial:before {
-  content:"";position:absolute;inset:9px;border:1px solid #777;
-  border-radius:50%;
-}
-.brand{font-family:Georgia,serif;font-size:17px;letter-spacing:2px}
-.dial-sub{font-size:7px;letter-spacing:2px;margin-top:5px;color:#aaa}
-.hands{font-size:30px;color:#ddd;margin-top:7px}
-.preview-caption{color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:20px}
-.panel{background:var(--panel);border:1px solid var(--line);padding:25px}
-.panel h2{font-family:Georgia,serif;font-weight:400;font-size:27px;margin:0 0 8px}
-.panel-intro{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:25px}
-.section-title{font-size:10px;letter-spacing:2px;color:var(--gold);
-margin:25px 0 12px}
-label{display:block;color:#c5c2b9;font-size:11px;margin-bottom:8px}
-select{
-  width:100%;background:#111110;color:var(--white);
-  border:1px solid var(--line);padding:13px;margin-bottom:12px;
-  border-radius:0;outline:none;
-}
-select:focus{border-color:var(--gold)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.check {
-  border:1px solid var(--line);padding:12px;
-  display:flex;align-items:center;gap:8px;font-size:11px;
-}
-.check input{accent-color:var(--gold)}
-.pricebox{border-top:1px solid var(--line);margin-top:25px;padding-top:20px}
-.price-row{display:flex;justify-content:space-between;align-items:center}
-.price{font-family:Georgia,serif;font-size:33px;color:var(--gold)}
-.note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}
-.action {
-  background:var(--gold);color:#171510;border:0;padding:15px 20px;
-  width:100%;margin-top:18px;cursor:pointer;font-size:11px;
-  letter-spacing:2px;font-weight:bold;
-}
-.secondary{background:none;border:1px solid var(--line);color:var(--white)}
-.status{font-size:11px;line-height:1.6;margin-top:15px;padding:12px;
-border:1px solid var(--line);color:var(--muted)}
-.status.good{border-color:#547c5d;color:#a9d4ae}
-.status.warn{border-color:#967849;color:#e2c58c}
-.hidden{display:none}
-footer{border-top:1px solid var(--line);padding:35px 7%;color:var(--muted);
-font-size:10px;letter-spacing:1px;line-height:1.8}
-@media(max-width:850px){
- .builder{grid-template-columns:1fr}
- .preview{position:relative;top:auto;min-height:390px}
- .watch{transform:scale(.85)}
- nav{gap:10px}
- nav a{font-size:9px}
-}
-@media(max-width:480px){
- header{padding:0 5%;height:65px}
- .logo-name{letter-spacing:3px}
- nav a{font-size:8px}
- .hero{padding:45px 6% 25px}
- .builder{padding:0 5% 45px}
- .panel{padding:18px}
- .grid2{grid-template-columns:1fr}
-}
+nav a{color:#aaa;text-decoration:none;font-size:11px;letter-spacing:1px}
+nav a:hover{color:var(--gold)}
+.hero{padding:65px 6% 35px;text-align:center}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px}
+h1{font:clamp(38px,7vw,76px) Georgia,serif;font-weight:400;margin:15px 0}
+.subtitle{color:#999;max-width:560px;margin:auto;line-height:1.7;font-size:14px}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:35px auto}
+.tab{background:#151515;color:#aaa;border:1px solid #333;padding:13px 20px;cursor:pointer;letter-spacing:1px;font-size:10px}
+.tab.active,.tab:hover{border-color:var(--gold);color:var(--gold)}
+.builder{max-width:1250px;margin:auto;padding:0 20px 80px}
+.workspace{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.preview{background:radial-gradient(ellipse at center,#292929 0%,#141414 42%,#090909 78%);min-height:510px;position:relative;border:1px solid #292929;overflow:hidden}
+#stage{width:100%;height:510px;display:block;touch-action:pan-y}
+.preview-label{position:absolute;top:20px;left:22px;color:#aaa;font-size:9px;letter-spacing:3px;pointer-events:none}
+.drag-note{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#777;font-size:10px;pointer-events:none}
+.panel{background:var(--panel);border:1px solid #292929;padding:25px}
+.panel h2{font:26px Georgia,serif;margin:0 0 8px}
+.panel-intro{font-size:12px;color:#888;line-height:1.6;margin-bottom:23px}
+.field{margin:18px 0}
+label{display:block;color:#aaa;font-size:10px;letter-spacing:1.5px;margin-bottom:9px}
+select,input,textarea{width:100%;padding:13px;background:#090909;border:1px solid #383838;color:#eee;border-radius:0;font:13px Arial}
+select:focus,input:focus,textarea:focus{outline:1px solid var(--gold)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.check{display:flex;align-items:center;gap:9px;background:#191919;padding:12px;font-size:11px;color:#bbb}
+.check input{width:auto;accent-color:var(--gold)}
+.pricebox{border-top:1px solid #333;margin-top:24px;padding-top:20px;display:flex;justify-content:space-between;align-items:center}
+.pricebox small{color:#888;display:block;font-size:9px;letter-spacing:1px;margin-bottom:5px}
+.price{font:30px Georgia,serif;color:var(--gold)}
+button.primary{background:var(--gold);color:#090909;border:0;padding:15px 20px;width:100%;font-weight:bold;letter-spacing:1px;cursor:pointer;margin-top:17px}
+button.primary:hover{background:#e0c38c}
+.notice{font-size:10px;line-height:1.6;color:#888;margin-top:14px}
+.section{display:none}
+.section.active{display:block}
+.custom{max-width:850px;margin:35px auto;background:#121212;border:1px solid #292929;padding:30px}
+.custom h2{font:32px Georgia,serif}
+.custom p{color:#999;line-height:1.7;font-size:13px}
+textarea{min-height:145px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.custom button{margin-top:18px}
+footer{text-align:center;border-top:1px solid #252525;padding:35px;color:#666;font-size:10px;letter-spacing:2px}
+@media(max-width:800px){header{padding:0 18px}nav{gap:10px}nav a{font-size:9px}.workspace{grid-template-columns:1fr}.preview{min-height:390px}#stage{height:390px}.hero{padding-top:45px}.formgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">
-  <div class="logo-mark">TC</div>
-  <div class="logo-name">TIMECRAFT</div>
- </div>
+ <div class="logo">TIME<span>CRAFT</span></div>
  <nav>
   <a href="#builder">BUILDER</a>
-  <a href="#about">ABOUT</a>
+  <a href="#bespoke">BESPOKE</a>
  </nav>
 </header>
 
 <section class="hero">
  <div class="eyebrow">YOUR DESIGN. YOUR TIME.</div>
- <h1>Build something<br>worth wearing.</h1>
- <p>Customize your watch from the case to the smallest detail.
- Explore combinations, personalize the finish, and create a design
- that feels completely your own.</p>
+ <h1>Built Around You.</h1>
+ <p class="subtitle">Create something personal. Customize your watch, explore materials and finishes, or request a completely original design.</p>
+ <div class="tabs">
+  <button class="tab active" data-section="luxury">LUXURY WATCHES</button>
+  <button class="tab" data-section="gshock">G-SHOCK</button>
+  <button class="tab" data-section="bespoke">BESPOKE</button>
+  <button class="tab" data-section="gbespoke">CUSTOM G-SHOCK</button>
+ </div>
 </section>
 
-<div class="tabs">
- <button class="tab active" data-mode="luxury">LUXURY WATCHES</button>
- <button class="tab" data-mode="gshock">G-SHOCK COLLECTION</button>
-</div>
-
-<main class="builder" id="builder">
- <section class="preview">
-  <div class="watch">
-   <div class="strap" id="watchStrap"></div>
-   <div class="case" id="watchCase">
-    <div class="bezel" id="watchBezel">
-     <div class="dial" id="watchDial">
-      <div class="brand" id="watchBrand">TIMECRAFT</div>
-      <div class="dial-sub">AUTOMATIC</div>
-      <div class="hands">⌚</div>
-     </div>
-    </div>
-   </div>
+<main class="builder">
+<section class="section active" id="luxury">
+ <div class="workspace">
+  <div class="preview">
+   <div class="preview-label">TIMECRAFT / 3D STUDIO</div>
+   <canvas id="stage"></canvas>
+   <div class="drag-note">DRAG TO ROTATE · SCROLL TO ZOOM</div>
   </div>
-  <div class="preview-caption">DESIGN PREVIEW · CONCEPT RENDER</div>
- </section>
-
- <section class="panel">
-  <h2 id="builderTitle">Your watch</h2>
-  <p class="panel-intro">Choose your components below. Your preview
-  and estimated price will update as you build.</p>
-
-  <div id="luxuryOptions">
-   <div class="section-title">01 / CASE</div>
-   <div class="grid2">
-    <div><label>Case style</label>
-     <select id="caseStyle">
-      <option value="40">Classic round — $40</option>
-      <option value="65">Datejust-inspired — $65</option>
-      <option value="70">Dive style — $70</option>
-      <option value="75">GMT style — $75</option>
-      <option value="55">Field style — $55</option>
-      <option value="85"> tonneau style — $85</option>
-     </select>
-    </div>
-    <div><label>Case finish</label>
-     <select id="caseFinish">
-      <option value="0">Stainless steel</option>
-      <option value="15">Gold tone +$15</option>
-      <option value="15">Black +$15</option>
-      <option value="20">Two-tone +$20</option>
-      <option value="20">Rose gold +$20</option>
-     </select>
+  <div class="panel">
+   <h2>Design your watch</h2>
+   <p class="panel-intro">Choose your components and see your design update in the 3D studio.</p>
+   <div class="field"><label>CASE STYLE</label>
+    <select id="caseStyle"><option value="round">Classic Round</option><option value="sport">Sport Chronograph</option><option value="square">Square</option><option value="tonneau">Tonneau</option></select>
+   </div>
+   <div class="field"><label>CASE FINISH</label>
+    <select id="caseFinish"><option value="steel">Brushed Steel</option><option value="gold">Yellow Gold</option><option value="rose">Rose Gold</option><option value="black">Black</option></select>
+   </div>
+   <div class="field"><label>DIAL BRAND / STYLE</label>
+    <select id="dialBrand"><option>TIMECRAFT</option><option>Seiko-style compatible dial</option><option>Citizen-style compatible dial</option><option>Orient-style compatible dial</option><option>Tissot-style compatible dial</option><option>Aftermarket</option><option>Unbranded</option></select>
+   </div>
+   <div class="field"><label>DIAL COLOR</label>
+    <select id="dialColor"><option value="black">Obsidian Black</option><option value="blue">Midnight Blue</option><option value="white">Ivory</option><option value="green">Emerald Green</option><option value="red">Burgundy</option><option value="purple">Deep Purple</option></select>
+   </div>
+   <div class="field"><label>BEZEL</label>
+    <select id="bezel"><option value="steel">Steel</option><option value="gold">Gold</option><option value="black">Black</option><option value="ceramic">Ceramic</option></select>
+   </div>
+   <div class="field"><label>BRACELET</label>
+    <select id="bracelet"><option value="steel">Steel Bracelet</option><option value="gold">Gold Bracelet</option><option value="black">Black Bracelet</option><option value="rubber">Rubber Strap</option><option value="leather">Leather Strap</option></select>
+   </div>
+   <div class="field"><label>MOVEMENT</label>
+    <select id="movement"><option value="quartz">Quartz</option><option value="8215">Miyota 8215 Automatic</option><option value="8315">Miyota 8315 Automatic</option><option value="custom">Other / To Be Confirmed</option></select>
+   </div>
+   <div class="field"><label>ICE-OUT OPTIONS</label>
+    <div class="checks">
+     <label class="check"><input type="checkbox" class="ice" value="bezel"> Iced Bezel</label>
+     <label class="check"><input type="checkbox" class="ice" value="dial"> Iced Dial</label>
+     <label class="check"><input type="checkbox" class="ice" value="case"> Iced Case</label>
+     <label class="check"><input type="checkbox" class="ice" value="bracelet"> Iced Bracelet</label>
     </div>
    </div>
-
-   <div class="section-title">02 / DIAL</div>
-   <div class="grid2">
-    <div><label>Dial brand / style</label>
-     <select id="dialBrand">
-      <option>TIMECRAFT</option>
-      <option>Seiko</option><option>Citizen</option>
-      <option>Orient</option><option>Tissot</option>
-      <option>Aftermarket</option><option>Custom unbranded</option>
-     </select>
-    </div>
-    <div><label>Dial color</label>
-     <select id="dialColor">
-      <option value="#101010">Black</option>
-      <option value="#e7e1d3">Ivory</option>
-      <option value="#173b65">Navy blue</option>
-      <option value="#164d3b">Forest green</option>
-      <option value="#6c2028">Burgundy</option>
-      <option value="#777777">Silver</option>
-      <option value="#b59a53">Champagne</option>
-      <option value="#242424">Skeleton style</option>
-     </select>
-    </div>
+   <div class="field"><label>STONE COLOR</label>
+    <select id="stoneColor"><option value="white">White Diamonds</option><option value="blue">Blue Stones</option><option value="black">Black Stones</option><option value="rainbow">Rainbow Stones</option></select>
    </div>
-   <div class="grid2">
-    <div><label>Hour markers</label>
-     <select id="markers">
-      <option value="0">Baton</option><option value="5">Roman +$5</option>
-      <option value="5">Arabic +$5</option><option value="15">Crystal +$15</option>
-      <option value="5">Minimal +$5</option>
-     </select>
-    </div>
-    <div><label>Dial finish</label>
-     <select id="dialFinish">
-      <option value="0">Sunburst</option><option value="10">Matte +$10</option>
-      <option value="15">Mother of pearl +$15</option>
-      <option value="20">Textured +$20</option>
-     </select>
-    </div>
+   <div class="pricebox">
+    <div><small>ILLUSTRATIVE ESTIMATE</small><div class="price" id="price">$350</div></div>
+    <div style="font-size:10px;color:#888;text-align:right">USD<br>Before final quote</div>
    </div>
-
-   <div class="section-title">03 / BEZEL</div>
-   <div class="grid2">
-    <div><label>Bezel type</label>
-     <select id="bezelType">
-      <option value="0">Smooth</option><option value="15">Fluted +$15</option>
-      <option value="20">Ceramic +$20</option><option value="20">GMT +$20</option>
-      <option value="20">Dive +$20</option>
-     </select>
-    </div>
-    <div><label>Bezel color</label>
-     <select id="bezelColor">
-      <option value="#aaaaaa">Silver</option>
-      <option value="#b59a53">Gold</option>
-      <option value="#151515">Black</option>
-      <option value="#183e65">Blue</option>
-      <option value="#20533d">Green</option>
-     </select>
-    </div>
-   </div>
-
-   <div class="section-title">04 / HANDS & MOVEMENT</div>
-   <div class="grid2">
-    <div><label>Hands</label>
-     <select id="hands">
-      <option value="0">Silver baton</option>
-      <option value="5">Gold baton +$5</option>
-      <option value="5">Mercedes style +$5</option>
-      <option value="10">Skeleton +$10</option>
-      <option value="10">Luminous +$10</option>
-     </select>
-    </div>
-    <div><label>Movement</label>
-     <select id="movement">
-      <option value="35">Quartz — $35</option>
-      <option value="72">Miyota 8215 example — $72</option>
-      <option value="105">Miyota 8315 example — $105</option>
-      <option value="0">Select later — $0</option>
-     </select>
-    </div>
-   </div>
-
-   <div class="section-title">05 / BRACELET & CRYSTAL</div>
-   <div class="grid2">
-    <div><label>Bracelet</label>
-     <select id="bracelet">
-      <option value="25">Oyster style — $25</option>
-      <option value="35">Jubilee style — $35</option>
-      <option value="30">President style — $30</option>
-      <option value="20">Mesh — $20</option>
-      <option value="15">Leather — $15</option>
-      <option value="15">Rubber — $15</option>
-      <option value="10">NATO — $10</option>
-     </select>
-    </div>
-    <div><label>Crystal</label>
-     <select id="crystal">
-      <option value="10">Mineral — $10</option>
-      <option value="25">Sapphire — $25</option>
-      <option value="30">Domed sapphire — $30</option>
-     </select>
-    </div>
-   </div>
-
-   <div class="section-title">06 / ICED OUT CUSTOMIZATION</div>
-   <div class="checks">
-    <label class="check"><input type="checkbox" class="ice" value="35" data-part="bezel"> Iced bezel</label>
-    <label class="check"><input type="checkbox" class="ice" value="50" data-part="dial"> Iced dial</label>
-    <label class="check"><input type="checkbox" class="ice" value="65" data-part="case"> Iced case</label>
-    <label class="check"><input type="checkbox" class="ice" value="75" data-part="strap"> Iced bracelet</label>
-   </div>
-   <div class="section-title">STONE COLOR</div>
-   <select id="stoneColor">
-    <option value="0">Clear / white</option>
-    <option value="10">Black +$10</option>
-    <option value="10">Blue +$10</option>
-    <option value="10">Red +$10</option>
-    <option value="10">Rainbow +$10</option>
-   </select>
+   <button class="primary" id="saveLuxury">SAVE MY DESIGN</button>
+   <p class="notice">Prices are prototype estimates, not supplier quotes. Part compatibility and genuine-brand status must be verified before an order is accepted.</p>
   </div>
+ </div>
+</section>
 
-  <div id="gshockOptions" class="hidden">
-   <div class="section-title">01 / G-SHOCK MODEL FAMILY</div>
-   <label>Choose model family</label>
-   <select id="gModel">
-    <option value="55">5600 / 5610 square</option>
-    <option value="65">GA-2100 / CasiOak</option>
-    <option value="75">GA-110</option>
-    <option value="85">Mudmaster</option>
-    <option value="90">Rangeman</option>
-    <option value="95">Frogman</option>
-    <option value="100">Full Metal</option>
-    <option value="60">GD-350</option>
-    <option value="70">GBA / fitness styles</option>
-   </select>
-
-   <div class="section-title">02 / COLOR</div>
-   <label>Model color</label>
-   <select id="gColor">
-    <option value="#171717">Black</option>
-    <option value="#e5e2d9">White</option>
-    <option value="#b52b2b">Red</option>
-    <option value="#244e82">Blue</option>
-    <option value="#325b3e">Green</option>
-    <option value="#b59a53">Gold</option>
-    <option value="#777777">Grey</option>
-    <option value="#e1a1ad">Pink</option>
-    <option value="#ed7e2f">Orange</option>
-    <option value="#dedede">Silver</option>
-   </select>
-   <div class="section-title">03 / ICED OUT COVERAGE</div>
-   <div class="checks">
-    <label class="check"><input type="checkbox" class="gIce" value="45" data-part="case"> Case only</label>
-    <label class="check"><input type="checkbox" class="gIce" value="55" data-part="strap"> Band only</label>
-    <label class="check"><input type="checkbox" class="gIce" value="35" data-part="bezel"> Bezel only</label>
-    <label class="check"><input type="checkbox" class="gIce" value="90" data-part="all"> All over</label>
-   </div>
-   <div class="section-title">04 / BAND STYLE</div>
-   <select id="gBand">
-    <option value="0">Original-style resin</option>
-    <option value="25">Metal bracelet +$25</option>
-    <option value="20">Rubber sport +$20</option>
-    <option value="30">Custom strap +$30</option>
-   </select>
-   <p class="note">G-SHOCK models and parts must be selected by exact model reference. Not every color or modification is available for every model.</p>
+<section class="section" id="gshock">
+ <div class="workspace">
+  <div class="preview">
+   <div class="preview-label">TIMECRAFT / G-SHOCK STUDIO</div>
+   <canvas id="gstage"></canvas>
+   <div class="drag-note">DRAG TO ROTATE · SCROLL TO ZOOM</div>
   </div>
-
-  <div class="pricebox">
-   <div class="price-row">
-    <div><label>ESTIMATED BUILD TOTAL</label>
-     <div class="price" id="price">$0.00</div>
+  <div class="panel">
+   <h2>G-SHOCK studio</h2>
+   <p class="panel-intro">Create a custom G-SHOCK look. Exact fitment depends on the model reference.</p>
+   <div class="field"><label>MODEL FAMILY</label>
+    <select id="gmodel"><option>5600 / 5610</option><option>GA-2100</option><option>GA-110</option><option>Mudmaster</option><option>Rangeman</option><option>Frogman</option><option>Full Metal</option><option>GD-350</option><option>Other model / custom</option></select>
+   </div>
+   <div class="field"><label>COLOR</label>
+    <select id="gcolor"><option value="black">Matte Black</option><option value="white">White</option><option value="red">Red</option><option value="blue">Blue</option><option value="green">Olive Green</option><option value="gold">Gold</option><option value="purple">Purple</option></select>
+   </div>
+   <div class="field"><label>BAND STYLE</label>
+    <select id="gband"><option>Original-style resin</option><option>Metal bracelet</option><option>Rubber</option><option>Fabric</option><option>Custom / quote required</option></select>
+   </div>
+   <div class="field"><label>ICE-OUT OPTIONS</label>
+    <div class="checks">
+     <label class="check"><input type="checkbox" class="gice" value="case"> Iced Case</label>
+     <label class="check"><input type="checkbox" class="gice" value="band"> Iced Band</label>
+     <label class="check"><input type="checkbox" class="gice" value="bezel"> Iced Bezel</label>
+     <label class="check"><input type="checkbox" class="gice" value="all"> Ice Everything</label>
     </div>
-    <div style="text-align:right;color:var(--muted);font-size:10px">USD<br>EXAMPLE PRICING</div>
    </div>
-   <div id="compatibility" class="status warn">
-    Compatibility not verified. Exact supplier specifications are required before ordering.
+   <div class="field"><label>STONE COLOR</label>
+    <select id="gstone"><option>White</option><option>Black</option><option>Blue</option><option>Rainbow</option></select>
    </div>
-   <p class="note">Prices are illustrative estimates, not live supplier quotes. Brand selections do not guarantee genuine branded parts. This preview is not a manufacturing or fitment approval.</p>
-   <button class="action" id="save">SAVE MY DESIGN</button>
-   <button class="action secondary" id="reset">RESET BUILD</button>
+   <div class="pricebox">
+    <div><small>ILLUSTRATIVE ESTIMATE</small><div class="price" id="gprice">$180</div></div>
+   </div>
+   <button class="primary" id="saveG">SAVE G-SHOCK DESIGN</button>
+   <p class="notice">This is a visual concept. Confirm the exact model reference and compatible aftermarket parts before accepting an order.</p>
   </div>
- </section>
+ </div>
+</section>
+
+<section class="section" id="bespoke">
+ <div class="custom">
+  <div class="eyebrow">TIMECRAFT / BESPOKE</div>
+  <h2>Dream it. Describe it.</h2>
+  <p>Can't find the part or combination you want? Tell us what you have in mind. Our team can review the request and investigate whether it can be made.</p>
+  <form id="luxForm">
+   <div class="field"><label>DESCRIBE YOUR DREAM WATCH</label><textarea name="description" required placeholder="Example: Black ceramic case, purple dial, rose-gold hands, iced bezel and a sapphire display back..."></textarea></div>
+   <div class="formgrid">
+    <div class="field"><label>YOUR NAME</label><input name="name" required placeholder="Name"></div>
+    <div class="field"><label>EMAIL</label><input name="email" type="email" required placeholder="Email address"></div>
+    <div class="field"><label>APPROXIMATE BUDGET</label><select name="budget"><option>Not sure yet</option><option>Under $500</option><option>$500–$1,000</option><option>$1,000–$2,500</option><option>$2,500+</option></select></div>
+    <div class="field"><label>INSPIRATION / REFERENCE</label><input name="reference" placeholder="Link or watch model"></div>
+   </div>
+   <button class="primary" type="submit">PREPARE CUSTOM REQUEST</button>
+  </form>
+  <p class="notice">This prototype prepares an email request. It does not yet transmit orders to a business inbox.</p>
+ </div>
+</section>
+
+<section class="section" id="gbespoke">
+ <div class="custom">
+  <div class="eyebrow">TIMECRAFT / G-SHOCK BESPOKE</div>
+  <h2>Your G-SHOCK. Your rules.</h2>
+  <p>Tell us the exact model and the modifications you want, even if they're not available in the builder.</p>
+  <form id="gForm">
+   <div class="field"><label>G-SHOCK MODEL / REFERENCE</label><input name="model" required placeholder="Example: GA-2100-1A1"></div>
+   <div class="field"><label>DESCRIBE YOUR CUSTOM G-SHOCK</label><textarea name="description" required placeholder="Describe colors, case, band, stones, engraving and any special modifications..."></textarea></div>
+   <div class="formgrid">
+    <div class="field"><label>YOUR NAME</label><input name="name" required></div>
+    <div class="field"><label>EMAIL</label><input name="email" type="email" required></div>
+    <div class="field"><label>BUDGET</label><select name="budget"><option>Not sure yet</option><option>Under $300</option><option>$300–$600</option><option>$600–$1,000</option><option>$1,000+</option></select></div>
+    <div class="field"><label>INSPIRATION / REFERENCE</label><input name="reference" placeholder="Link or notes"></div>
+   </div>
+   <button class="primary" type="submit">PREPARE G-SHOCK REQUEST</button>
+  </form>
+  <p class="notice">A custom request is not a confirmed order. Compatibility, availability and pricing need to be reviewed.</p>
+ </div>
+</section>
 </main>
 
-<footer id="about">
- <div class="logo-name">TIMECRAFT</div>
- <p>DESIGNED BY YOU. BUILT AROUND YOUR STYLE.</p>
- <p>Independent custom watch design concept. Brand names are used for identification and compatibility selection only. TIMECRAFT is not affiliated with or endorsed by the brands shown.</p>
-</footer>
+<footer>TIMECRAFT · INDEPENDENT CUSTOM WATCH DESIGN</footer>
 
-<script>
-const $ = id => document.getElementById(id);
-let mode = "luxury";
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-function value(id) {
- return $(id).value;
-}
-function number(id) {
- return Number(value(id)) || 0;
-}
-function total() {
- let sum = 0;
- if(mode === "luxury") {
-  ["caseStyle","caseFinish","markers","dialFinish","bezelType",
-   "hands","movement","bracelet","crystal"].forEach(id=>sum+=number(id));
-  document.querySelectorAll(".ice:checked").forEach(x=>sum+=Number(x.value));
-  sum += number("stoneColor");
- } else {
-  sum = number("gModel") + number("gBand");
-  document.querySelectorAll(".gIce:checked").forEach(x=>sum+=Number(x.value));
+const metal={steel:0xb8b9b9,gold:0xc7a04e,rose:0xb87966,black:0x242424,ceramic:0x17191b};
+const dial={black:0x101318,blue:0x102e52,white:0xe7e3d8,green:0x154b36,red:0x501c2a,purple:0x34204d};
+const stones={white:0xffffff,blue:0x4eaeff,black:0x292d36,rainbow:0xd8a9ff};
+
+function makeStudio(canvasId,isG=false){
+ const canvas=document.getElementById(canvasId);
+ const scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x111111);
+ const camera=new THREE.PerspectiveCamera(36,1,.1,100);
+ camera.position.set(4.2,4.5,7.5);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.35;
+ const controls=new OrbitControls(camera,canvas);
+ controls.enableDamping=true;controls.minDistance=4;controls.maxDistance=13;
+ scene.add(new THREE.HemisphereLight(0xffffff,0x25212a,2));
+ function light(x,y,z,power,size){const l=new THREE.PointLight(0xffffff,power,size);l.position.set(x,y,z);scene.add(l)}
+ light(4,6,5,100,30);light(-5,3,2,65,25);light(0,-3,-5,80,25);
+ const root=new THREE.Group();scene.add(root);
+ const mat=(color,rough=.3,metalness=.8)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness});
+ const cyl=(r,h,m,z,segments=96)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,segments),m);o.rotation.x=Math.PI/2;o.position.z=z;root.add(o);return o};
+ const box=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);root.add(o);return o};
+ const group=new THREE.Group();root.add(group);
+ let gemGroup=new THREE.Group();root.add(gemGroup);
+ function gemRing(radius,count,color,z,size=.045){
+  const material=new THREE.MeshPhysicalMaterial({color,metalness:.05,roughness:.12,clearcoat:1,transparent:false});
+  for(let i=0;i<count;i++){
+   const a=i/count*Math.PI*2;
+   const g=new THREE.Mesh(new THREE.OctahedronGeometry(size,1),material);
+   g.position.set(Math.cos(a)*radius,Math.sin(a)*radius,z);
+   gemGroup.add(g);
+  }
  }
- $("price").textContent = "$" + sum.toFixed(2);
+ function build(opts={}){
+  while(root.children.length>0){const child=root.children.pop();if(child.geometry)child.geometry.dispose()}
+  root.add(group);group.clear();gemGroup=new THREE.Group();root.add(gemGroup);
+  const isGshock=opts.gshock;
+  const finish=isGshock?opts.gcolor:opts.caseFinish;
+  const caseMat=mat(metal[finish]||metal.black,.24,.9);
+  const dialMat=mat(isGshock?(metal[opts.gcolor]||metal.black):(dial[opts.dialColor]||dial.black),.35,.35);
+  const radius=isGshock?.92:1.15;
+  const depth=isGshock?.25:.34;
+  // Main body and layered bezel
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,depth,96),caseMat);
+  body.rotation.x=Math.PI/2;body.position.z=0;group.add(body);
+  const bezelMat=mat(isGshock?(metal[opts.gcolor]||metal.black):(metal[opts.bezel]||metal.steel),.18,.9);
+  const bezel=new THREE.Mesh(new THREE.TorusGeometry(radius*.91,.105,16,100),bezelMat);
+  bezel.position.z=.19;group.add(bezel);
+  const face=new THREE.Mesh(new THREE.CylinderGeometry(radius*.82,radius*.82,.045,96),dialMat);
+  face.rotation.x=Math.PI/2;face.position.z=.19;group.add(face);
+  // Sapphire glass
+  const glass=new THREE.Mesh(new THREE.CylinderGeometry(radius*.86,radius*.86,.025,96),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.12,roughness:.04,metalness:0,clearcoat:1}));
+  glass.rotation.x=Math.PI/2;glass.position.z=.31;group.add(glass);
+  // Bracelet / strap extending above and below face
+  const strapColor=isGshock?metal[opts.gcolor]:(metal[opts.bracelet]||metal.steel);
+  const strapMat=mat(strapColor,.35,.75);
+  const strap=isGshock?new THREE.Mesh(new THREE.BoxGeometry(.57,.9,.16),mat(strapColor,.7,.1)):new THREE.Mesh(new THREE.BoxGeometry(.55,1.3,.13),strapMat);
+  strap.position.y=1.35;strap.position.z=-.01;group.add(strap);
+  const strap2=strap.clone();strap2.position.y=-1.35;group.add(strap2);
+  // Bracelet links
+  if(!isGshock && opts.bracelet!=='rubber' && opts.bracelet!=='leather'){
+   for(let y=-1.85;y<=1.85;y+=.2){
+    if(Math.abs(y)<.85)continue;
+    const link=new THREE.Mesh(new THREE.BoxGeometry(.58,.15,.17),strapMat);
+    link.position.set(0,y,0);group.add(link);
+   }
+  }
+  // Dial indexes
+  for(let i=0;i<12;i++){
+   const a=i*Math.PI/6;
+   const index=box(.055,.16,.025,mat(0xe7d5a2,.25,.75),Math.sin(a)*radius*.65,Math.cos(a)*radius*.65,.25);
+   index.rotation.z=-a;
+  }
+  // Hands
+  const handMat=mat(0xe8e2d4,.2,.8);
+  const hand1=box(.035,.56,.035,handMat,0,.25,.29);hand1.rotation.z=-.55;
+  const hand2=box(.025,.76,.03,handMat,0,.32,.31);hand2.rotation.z=.7;
+  const hub=new THREE.Mesh(new THREE.SphereGeometry(.075,24,24),mat(0xc7a04e,.2,.8));hub.position.z=.34;group.add(hub);
+  // Side crown
+  const crown=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.24,32),caseMat);
+  crown.rotation.z=Math.PI/2;crown.position.set(radius+.13,0,0);group.add(crown);
+  // Digital G-Shock face
+  if(isGshock){
+   const screen=new THREE.Mesh(new THREE.BoxGeometry(.95,.42,.035),mat(0x87908b,.4,.1));screen.position.z=.28;group.add(screen);
+   const textMat=mat(0x151b18,.8,.1);
+   for(let i=0;i<5;i++)box(.06,.06,.01,textMat,-.32+i*.16,.08,.31);
+   for(let i=0;i<4;i++)box(.09,.035,.01,textMat,-.27+i*.18,-.08,.31);
+   for(let i=0;i<4;i++){
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.2,24),caseMat);
+    b.rotation.z=Math.PI/2;b.position.set(i%2?-.98:.98,i<2?.35:-.35,0);group.add(b);
+   }
+  }
+  const iced=opts.iced||[];
+  if(iced.includes('bezel')||iced.includes('all'))gemRing(radius*.91,64,stones[opts.stoneColor]||stones.white,.26,.045);
+  if(iced.includes('case'))gemRing(radius*1.02,56,stones[opts.stoneColor]||stones.white,.03,.04);
+  if(iced.includes('dial'))gemRing(radius*.56,36,stones[opts.stoneColor]||stones.white,.31,.035);
+  if(iced.includes('bracelet')||iced.includes('band')||iced.includes('all')){
+   for(let y=-1.85;y<=1.85;y+=.15)for(let x of [-.19,.19]){
+    const g=new THREE.Mesh(new THREE.OctahedronGeometry(.045,1),new THREE.MeshPhysicalMaterial({color:stones[opts.stoneColor]||stones.white,metalness:.05,roughness:.1,clearcoat:1}));
+    g.position.set(x,y,.12);gemGroup.add(g);
+   }
+  }
+  group.rotation.x=-.13;group.rotation.y=-.18;
+ }
+ function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ }
+ const ro=new ResizeObserver(resize);ro.observe(canvas);resize();
+ function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}
+ animate();
+ return build;
 }
-function updatePreview() {
- const isG = mode === "gshock";
- const color = isG ? value("gColor") : value("dialColor");
- const bezel = isG ? color : value("bezelColor");
- $("watchDial").style.background = color;
- $("watchBezel").style.borderColor = bezel;
- $("watchCase").style.background = isG ? color :
-  value("caseFinish")==="15" ? "linear-gradient(135deg,#e1c16e,#806127,#d8bb71)" :
-  "linear-gradient(135deg,#777,#222,#aaa,#333)";
- $("watchStrap").style.background = isG ? color :
-  value("bracelet")==="15" ? "#34251c" : "linear-gradient(90deg,#444,#999,#444)";
- $("watchBrand").textContent = isG ? "G-SHOCK" : value("dialBrand").toUpperCase();
- $("watchBrand").style.color = color==="#e7e1d3" || color==="#e5e2d9" ? "#222" : "#ddd";
- $("watchDial").style.color = color==="#e7e1d3" || color==="#e5e2d9" ? "#222" : "#ddd";
- $("compatibility").textContent = isG ?
-  "Compatibility unverified. Select an exact G-SHOCK model reference and check genuine model-specific replacement parts before ordering." :
-  "Compatibility unverified. Dial feet, movement, case dimensions, hand sizes, stem height, crystal and bracelet fit must be checked against actual part specifications.";
- $("compatibility").className = "status warn";
- total();
+
+const luxury=makeStudio('stage');
+const gshock=makeStudio('gstage',true);
+function val(id){return document.getElementById(id).value}
+function checked(cls){return [...document.querySelectorAll('.'+cls+':checked')].map(x=>x.value)}
+function updateLuxury(){
+ const iced=checked('ice');
+ luxury({caseFinish:val('caseFinish'),dialColor:val('dialColor'),bezel:val('bezel'),bracelet:val('bracelet'),iced,stoneColor:val('stoneColor')});
+ let p=250;
+ p+=({quartz:0,8215:110,8315:155,custom:0}[val('movement')]||0);
+ p+=iced.length*100;
+ if(iced.includes('bracelet'))p+=100;
+ document.getElementById('price').textContent='$'+p.toLocaleString();
 }
-document.querySelectorAll("select,input").forEach(el=>{
- el.addEventListener("change",updatePreview);
-});
-document.querySelectorAll(".tab").forEach(tab=>{
- tab.addEventListener("click",()=>{
-  mode=tab.dataset.mode;
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===tab));
-  $("luxuryOptions").classList.toggle("hidden",mode!=="luxury");
-  $("gshockOptions").classList.toggle("hidden",mode!=="gshock");
-  $("builderTitle").textContent=mode==="luxury"?"Your watch":"G-SHOCK customizer";
-  updatePreview();
+function updateG(){
+ const iced=checked('gice');
+ gshock({gshock:true,gcolor:val('gcolor'),iced,stoneColor:val('gstone')});
+ let p=150+iced.length*65;
+ if(iced.includes('all'))p+=150;
+ document.getElementById('gprice').textContent='$'+p.toLocaleString();
+}
+document.querySelectorAll('#luxury select,.ice').forEach(e=>e.addEventListener('change',updateLuxury));
+document.querySelectorAll('#gshock select,.gice').forEach(e=>e.addEventListener('change',updateG));
+updateLuxury();updateG();
+
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ tab.classList.add('active');
+ document.getElementById(tab.dataset.section).classList.add('active');
+}));
+
+function saveDesign(type,data){
+ const blob=new Blob([JSON.stringify({brand:'TIMECRAFT',type,design:data},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='timecraft-'+type+'-design.json';a.click();URL.revokeObjectURL(a.href);
+}
+document.getElementById('saveLuxury').onclick=()=>saveDesign('luxury',{caseStyle:val('caseStyle'),caseFinish:val('caseFinish'),dialBrand:val('dialBrand'),dialColor:val('dialColor'),bezel:val('bezel'),bracelet:val('bracelet'),movement:val('movement'),iced:checked('ice'),stoneColor:val('stoneColor')});
+document.getElementById('saveG').onclick=()=>saveDesign('gshock',{model:val('gmodel'),color:val('gcolor'),band:val('gband'),iced:checked('gice'),stone:val('gstone')});
+
+function request(formId,subject){
+ document.getElementById(formId).addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target).entries());
+  const body=Object.entries(data).map(([k,v])=>k.toUpperCase()+': '+v).join('\n\n');
+  const mail='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  window.location.href=mail;
  });
-});
-$("save").addEventListener("click",()=>{
- const config={brand:"TIMECRAFT",mode,price:$("price").textContent,
-  selections:{}};
- const ids=mode==="luxury"?
- ["caseStyle","caseFinish","dialBrand","dialColor","markers","dialFinish",
-  "bezelType","bezelColor","hands","movement","bracelet","crystal","stoneColor"]:
- ["gModel","gColor","gBand"];
- ids.forEach(id=>config.selections[id]=value(id));
- config.selections.iced=Array.from(document.querySelectorAll(
-  mode==="luxury"?".ice:checked":".gIce:checked"
- )).map(x=>x.dataset.part);
- const blob=new Blob([JSON.stringify(config,null,2)],{type:"application/json"});
- const link=document.createElement("a");
- link.href=URL.createObjectURL(blob);
- link.download="timecraft-design.json";
- link.click();
- URL.revokeObjectURL(link.href);
-});
-$("reset").addEventListener("click",()=>{
- document.querySelectorAll("select").forEach(s=>s.selectedIndex=0);
- document.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=false);
- updatePreview();
-});
-updatePreview();
+}
+request('luxForm','TIMECRAFT bespoke watch request');
+request('gForm','TIMECRAFT bespoke G-SHOCK request');
 </script>
 </body>
 </html>
