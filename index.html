@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIMECRAFT | Build Your Watch</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f5f0e8;font-family:Arial,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{font-size:27px;letter-spacing:5px;font-weight:bold;color:#d6b46a}
+header span{font-size:11px;letter-spacing:3px;color:#aaa}
+.hero{text-align:center;padding:35px 15px 15px}
+.hero h1{font-size:clamp(28px,6vw,48px);letter-spacing:5px;margin:0}
+.hero p{color:#aaa}
+.builder{display:grid;grid-template-columns:1fr 390px;gap:25px;max-width:1200px;margin:25px auto;padding:0 18px}
+.viewer{background:radial-gradient(circle,#29251c,#101010 65%);border:1px solid #38332a;border-radius:15px;min-height:490px;position:relative;overflow:hidden}
+#watch3d{width:100%;height:490px;display:block}
+.hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#aaa;font-size:12px;pointer-events:none}
+.panel{background:#151515;border:1px solid #303030;border-radius:15px;padding:22px}
+.panel h2{font-size:19px;letter-spacing:2px;margin-top:0}
+label{display:block;color:#c8b98e;font-size:12px;letter-spacing:1px;margin:17px 0 7px}
+select{width:100%;background:#242424;color:white;border:1px solid #454545;padding:13px;border-radius:7px;font-size:14px}
+.price{margin-top:23px;padding:19px;background:#211d15;border:1px solid #806a3d;border-radius:10px}
+.price small{color:#b9a779;letter-spacing:2px}
+#total{font-size:34px;color:#e2c47d;margin:8px 0}
+#missing{font-size:12px;color:#aaa}
+button{width:100%;padding:15px;margin-top:15px;background:#d3b36e;color:#111;border:0;border-radius:7px;font-weight:bold;letter-spacing:1px;font-size:14px;cursor:pointer}
+button.secondary{background:#292929;color:white;border:1px solid #555}
+.note{color:#888;font-size:11px;line-height:1.6;margin-top:18px}
+footer{text-align:center;padding:35px;color:#777;font-size:11px;letter-spacing:2px}
+@media(max-width:800px){.builder{grid-template-columns:1fr}.viewer{min-height:360px}#watch3d{height:360px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TIMECRAFT</div>
+  <span>DESIGN YOUR TIME</span>
+</header>
+
+<section class="hero">
+  <h1>BUILD YOUR WATCH.</h1>
+  <p>Your design. Your details. Your TIMECRAFT.</p>
+</section>
+
+<main class="builder">
+  <section class="viewer">
+    <div id="watch3d"></div>
+    <div class="hint">DRAG TO ROTATE · SCROLL TO ZOOM</div>
+  </section>
+
+  <section class="panel">
+    <h2>YOUR BUILD</h2>
+
+    <label>CASE</label>
+    <select id="case">
+      <option value="Steel case" data-price="0">Stainless steel — concept</option>
+      <option value="Black case" data-price="0">Black finish — concept</option>
+      <option value="Gold case" data-price="0">Gold finish — concept</option>
+    </select>
+
+    <label>BEZEL</label>
+    <select id="bezel">
+      <option value="Steel bezel" data-price="0">Steel bezel — concept</option>
+      <option value="Black bezel" data-price="0">Black bezel — concept</option>
+      <option value="Gold bezel" data-price="0">Gold bezel — concept</option>
+    </select>
+
+    <label>DIAL</label>
+    <select id="dial">
+      <option value="Black dial" data-price="0">Black dial — concept</option>
+      <option value="White dial" data-price="25">Raised white dial — $25 example</option>
+      <option value="Blue dial" data-price="0">Blue dial — concept</option>
+    </select>
+
+    <label>HANDS</label>
+    <select id="hands">
+      <option value="Gold hands" data-price="10">8215 hand set — $10 example</option>
+      <option value="Silver hands" data-price="0">Silver hands — concept</option>
+      <option value="Black hands" data-price="0">Black hands — concept</option>
+    </select>
+
+    <label>CRYSTAL</label>
+    <select id="crystal">
+      <option value="Clear crystal" data-price="0">Clear crystal — price not verified</option>
+      <option value="Blue crystal" data-price="0">Blue-tinted concept</option>
+    </select>
+
+    <label>STRAP</label>
+    <select id="strap">
+      <option value="Black strap" data-price="0">Black strap — concept</option>
+      <option value="Brown strap" data-price="0">Brown strap — concept</option>
+      <option value="Steel bracelet" data-price="0">Steel bracelet — concept</option>
+    </select>
+
+    <label>MOVEMENT</label>
+    <select id="movement">
+      <option value="Miyota 8215" data-price="71.99">Miyota 8215 automatic — $71.99 example</option>
+      <option value="Miyota 8315" data-price="105">Miyota 8315 automatic — $105 example</option>
+      <option value="Unpriced movement" data-price="0">Other movement — price unverified</option>
+    </select>
+
+    <div class="price">
+      <small>KNOWN PARTS SUBTOTAL</small>
+      <div id="total">$106.99</div>
+      <div id="missing">3 example-priced parts selected</div>
+    </div>
+
+    <button onclick="copyBuild()">COPY MY WATCH DESIGN</button>
+    <button class="secondary" onclick="resetBuild()">RESET BUILD</button>
+
+    <p class="note">
+      Prices are example listing prices, not live supplier feeds.
+      Unpriced concept options are excluded from the subtotal.
+      Confirm stock, authenticity, dimensions and compatibility with
+      the supplier before purchasing or assembling.
+    </p>
+  </section>
+</main>
+
+<footer>TIMECRAFT · BUILT DIFFERENT</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const mount = document.getElementById('watch3d');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#171512');
+
+const camera = new THREE.PerspectiveCamera(
+  40, mount.clientWidth/mount.clientHeight, 0.1, 100
+);
+camera.position.set(0,0,8);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(mount.clientWidth,mount.clientHeight);
+mount.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera,renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 4;
+controls.maxDistance = 13;
+
+scene.add(new THREE.AmbientLight(0xffffff,2));
+const light = new THREE.DirectionalLight(0xffffff,3);
+light.position.set(3,5,6);
+scene.add(light);
+
+const watch = new THREE.Group();
+scene.add(watch);
+
+function material(color,metalness=0.5,roughness=0.3){
+ return new THREE.MeshStandardMaterial({color,metalness,roughness});
+}
+
+const steel = material('#aaa9a5',0.9,0.22);
+const gold = material('#c6a04d',0.85,0.2);
+const black = material('#171717',0.4,0.3);
+const white = material('#eee9dc',0.3,0.4);
+const blue = material('#183b64',0.5,0.3);
+
+function cylinder(radius,depth,mat,z=0){
+ const mesh = new THREE.Mesh(
+  new THREE.CylinderGeometry(radius,radius,depth,96),
+  mat
+ );
+ mesh.rotation.x=Math.PI/2;
+ mesh.position.z=z;
+ watch.add(mesh);
+ return mesh;
+}
+
+let caseMesh,bezelMesh,dialMesh,strapMesh,hands=[];
+
+function buildWatch(){
+ watch.clear();
+ hands=[];
+
+ const caseColor=document.getElementById('case').value;
+ const bezelColor=document.getElementById('bezel').value;
+ const dialColor=document.getElementById('dial').value;
+ const handColor=document.getElementById('hands').value;
+ const strapColor=document.getElementById('strap').value;
+
+ const caseMat=caseColor.includes('Gold')?gold:
+               caseColor.includes('Black')?black:steel;
+ const bezelMat=bezelColor.includes('Gold')?gold:
+                bezelColor.includes('Black')?black:steel;
+ const dialMat=dialColor.includes('White')?white:
+               dialColor.includes('Blue')?blue:black;
+ const handMat=handColor.includes('Gold')?gold:
+               handColor.includes('Silver')?steel:white;
+ const strapMat=strapColor.includes('Brown')?
+                material('#60391f'):strapColor.includes('Steel')?steel:black;
+
+ // Bracelet / strap
+ const topStrap=new THREE.Mesh(
+  new THREE.BoxGeometry(0.65,1.5,0.18),strapMat
+ );
+ topStrap.position.set(0,2.0,-0.1);
+ watch.add(topStrap);
+
+ const bottomStrap=new THREE.Mesh(
+  new THREE.BoxGeometry(0.65,1.5,0.18),strapMat
+ );
+ bottomStrap.position.set(0,-2.0,-0.1);
+ watch.add(bottomStrap);
+
+ // Main case and bezel
+ cylinder(1.65,0.35,caseMat,0);
+ cylinder(1.48,0.18,bezelMat,0.25);
+ cylinder(1.34,0.09,dialMat,0.39);
+
+ // Crystal
+ const crystal=new THREE.Mesh(
+  new THREE.CircleGeometry(1.31,96),
+  new THREE.MeshPhysicalMaterial({
+   color:'#ffffff',transparent:true,opacity:0.12,
+   roughness:0,metalness:0
+  })
+ );
+ crystal.position.z=0.46;
+ watch.add(crystal);
+
+ // Hour markers
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6;
+  const marker=new THREE.Mesh(
+   new THREE.BoxGeometry(0.045,0.16,0.035),
+   handMat
+  );
+  marker.position.set(Math.sin(a)*1.13,Math.cos(a)*1.13,0.51);
+  marker.rotation.z=-a;
+  watch.add(marker);
+ }
+
+ // Watch hands
+ function hand(length,width,mat,rotation){
+  const h=new THREE.Mesh(
+   new THREE.BoxGeometry(width,length,0.035),mat
+  );
+  h.position.set(0,length/2,0.57);
+  h.rotation.z=rotation;
+  watch.add(h);
+  hands.push(h);
+ }
+ hand(0.75,0.055,handMat,0.6);
+ hand(1.0,0.035,handMat,-0.8);
+ hand(0.95,0.012,gold,1.3);
+
+ const pin=new THREE.Mesh(
+  new THREE.SphereGeometry(0.09,24,24),gold
+ );
+ pin.position.z=0.63;
+ watch.add(pin);
+
+ // Crown
+ const crown=new THREE.Mesh(
+  new THREE.CylinderGeometry(0.16,0.16,0.3,32),
+  caseMat
+ );
+ crown.rotation.z=Math.PI/2;
+ crown.position.set(1.75,0,0);
+ watch.add(crown);
+}
+
+buildWatch();
+
+['case','bezel','dial','hands','strap'].forEach(id=>{
+ document.getElementById(id).addEventListener('change',buildWatch);
+});
+
+function updatePrice(){
+ let total=0,priced=0,unpriced=0;
+ document.querySelectorAll('select').forEach(select=>{
+  const option=select.options[select.selectedIndex];
+  const price=Number(option.dataset.price||0);
+  if(price>0){total+=price;priced++}
+  else{unpriced++}
+ });
+ document.getElementById('total').textContent=
+  '$'+total.toFixed(2);
+ document.getElementById('missing').textContent=
+  priced+' example-priced parts · '+unpriced+
+  ' options without verified prices';
+}
+
+document.querySelectorAll('select').forEach(s=>{
+ s.addEventListener('change',updatePrice);
+});
+updatePrice();
+
+function animate(){
+ requestAnimationFrame(animate);
+ controls.update();
+ renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+ camera.aspect=mount.clientWidth/mount.clientHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(mount.clientWidth,mount.clientHeight);
+});
+
+window.copyBuild=function(){
+ let details='TIMECRAFT WATCH DESIGN\n';
+ document.querySelectorAll('select').forEach(s=>{
+  details+=s.id.toUpperCase()+': '+s.value+'\n';
+ });
+ details+='KNOWN PARTS SUBTOTAL: '+document.getElementById('total').textContent;
+ navigator.clipboard.writeText(details).then(()=>{
+  alert('Your TIMECRAFT design was copied!');
+ }).catch(()=>alert(details));
+};
+
+window.resetBuild=function(){
+ document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+ buildWatch();
+ updatePrice();
+};
+</script>
+</body>
+</html>
