@@ -132,13 +132,16 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 @media(max-width:850px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card img{height:240px}}
 @media(max-width:480px){.photo-grid{gap:9px}.photo-card img{height:185px;padding:7px}.photo-card-copy{padding:11px}.photo-card-copy strong{font-size:17px}}
 
+
+.photo-card-copy .primary{margin-top:14px;width:100%;padding:12px 8px;font-size:9px}
+#order{scroll-margin-top:90px}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="brand">TIME CRAFT<small>INDEPENDENT WATCH ATELIER</small></div>
  <nav class="nav">
-  <a href="#builder">WATCH BUILDER</a><a href="#watch-inspiration">INSPIRATION</a><a href="#gshock">G-SHOCK</a><a href="#custom">CUSTOM ORDER</a><a href="#contact">CONTACT</a>
+  <a href="#builder">WATCH BUILDER</a><a href="#watch-inspiration">SHOP WATCHES</a><a href="#gshock">G-SHOCK</a><a href="#order">MY ORDER</a><a href="#contact">CONTACT</a>
  </nav>
 </header>
 
@@ -160,25 +163,45 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 
 <section class="photo-gallery" id="watch-inspiration">
  <div class="photo-gallery-head">
-  <div class="kicker">OFFICIAL BRAND WATCH PHOTOGRAPHY</div>
-  <h2>Find your inspiration.</h2>
-  <p>Explore genuine product photography from Rolex, Seiko and G-SHOCK. Each collection card opens the official brand website.</p>
+  <div class="kicker">THE TIME CRAFT WATCH SHOP</div>
+  <h2>Choose your next watch.</h2>
+  <p>Browse featured watches and send your order request directly to TIME CRAFT. We confirm availability, condition, final price and delivery before accepting payment.</p>
  </div>
  <div class="photo-grid">
-  <a class="photo-card" href="https://www.rolex.com/en-us/watches" target="_blank" rel="noopener noreferrer">
+  <article class="photo-card">
    <img src="https://media.rolex.com/image/upload/q_auto%3Abest/f_auto/c_limit%2Cw_1920/v1775074869/rolexcom/094398bf1f99/collection/hub/watches-2026-land-dweller-hub-portrait" alt="Rolex official watch collection photography" loading="lazy">
-   <div class="photo-card-copy"><small>OFFICIAL ROLEX COLLECTION</small><strong>Rolex</strong><span>Explore the Rolex watch collection ↗</span></div>
-  </a>
-  <a class="photo-card" href="https://www.seikowatches.com/us-en/watchfinder" target="_blank" rel="noopener noreferrer">
-   <img src="https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2025/01/20/21/09/SPB495J1/SPB495J1.png?mh=1200&amp;mw=1200" alt="Seiko official SPB495 watch product photography" loading="lazy">
-   <div class="photo-card-copy"><small>OFFICIAL SEIKO WATCH FINDER</small><strong>Seiko</strong><span>Explore Seiko watches and collections ↗</span></div>
-  </a>
-  <a class="photo-card" href="https://gshock.casio.com/us/products/men/" target="_blank" rel="noopener noreferrer">
-   <img src="https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-2a2/assets/GA-2100-2A2.png.transform/main-visual-sp/image.png" alt="G-SHOCK official GA-2100 product photography" loading="lazy">
-   <div class="photo-card-copy"><small>OFFICIAL G-SHOCK MEN'S COLLECTION</small><strong>G-SHOCK</strong><span>Explore G-SHOCK men's watches ↗</span></div>
-  </a>
+   <div class="photo-card-copy"><small>ROLEX · COLLECTION ENQUIRY</small><strong>Rolex Watches</strong><span>Ask TIME CRAFT about a specific Rolex model. Model, condition and availability require confirmation.</span>
+    <button class="primary add-to-order" type="button" data-product="Rolex watch — model to be confirmed">ADD TO ORDER REQUEST</button>
+   </div>
+  </article>
+  <article class="photo-card">
+   <img src="https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2025/01/20/21/09/SPB495J1/SPB495J1.png?mh=1200&amp;mw=1200" alt="Seiko SPB495J1 official product photography" loading="lazy">
+   <div class="photo-card-copy"><small>SEIKO · SPB495J1</small><strong>Seiko SPB495J1</strong><span>Send an enquiry for this Seiko model and we'll confirm availability and pricing.</span>
+    <button class="primary add-to-order" type="button" data-product="Seiko SPB495J1">ADD TO ORDER REQUEST</button>
+   </div>
+  </article>
+  <article class="photo-card">
+   <img src="https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-2a2/assets/GA-2100-2A2.png.transform/main-visual-sp/image.png" alt="G-SHOCK GA-2100-2A2 official product photography" loading="lazy">
+   <div class="photo-card-copy"><small>G-SHOCK · GA-2100-2A2</small><strong>G-SHOCK GA-2100-2A2</strong><span>Request this model through TIME CRAFT. Stock and final price are confirmed before purchase.</span>
+    <button class="primary add-to-order" type="button" data-product="G-SHOCK GA-2100-2A2">ADD TO ORDER REQUEST</button>
+   </div>
+  </article>
  </div>
- <p class="photo-credit">Product photographs are served from official brand websites and remain the property of their respective owners. TIME CRAFT is independent and is not affiliated with or endorsed by Rolex, Seiko or Casio.</p>
+ <p class="photo-credit">Brand names and product photographs belong to their respective owners. TIME CRAFT is an independent seller and is not affiliated with, endorsed by or sponsored by Rolex, Seiko or Casio. Product images are illustrative; exact item, authenticity, condition, availability and price must be verified before sale.</p>
+</section>
+
+<section class="below" id="order">
+ <div class="kicker">ORDER DIRECTLY THROUGH TIME CRAFT</div><h2>Your order request.</h2>
+ <div class="form-panel">
+  <p class="note">Add watches above, then send your request. This is a request, not a confirmed purchase. We'll contact you to confirm the exact watch, condition, price, shipping and payment method before accepting an order.</p>
+  <div class="field"><label>YOUR SELECTED WATCHES</label><div id="orderItems" class="note">No watches added yet.</div></div>
+  <div class="field"><label>YOUR NAME</label><input id="orderName" autocomplete="name" placeholder="Your name"></div>
+  <div class="field"><label>YOUR EMAIL</label><input id="orderEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div class="field"><label>PHONE (OPTIONAL)</label><input id="orderPhone" type="tel" autocomplete="tel" placeholder="Your phone number"></div>
+  <div class="field"><label>NOTES / MODEL DETAILS</label><textarea id="orderNotes" rows="3" placeholder="Tell us about the exact model, color, condition or anything else you need."></textarea></div>
+  <button class="primary" id="sendOrder" type="button">SEND ORDER REQUEST</button>
+  <p class="note" id="orderStatus" role="status" aria-live="polite"></p>
+ </div>
 </section>
 
 <main class="shell" id="builder">
@@ -310,6 +333,31 @@ document.getElementById('shareBtn').addEventListener('click',async()=>{
  }catch(e){}
 });
 
+/* TIME CRAFT ORDER REQUEST CART */
+const orderCart=[];
+function renderOrderCart(){
+ const target=document.getElementById('orderItems');
+ if(!orderCart.length){target.textContent='No watches added yet.';return;}
+ target.innerHTML=orderCart.map((item,i)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #29302d"><span>'+item+'</span><button type="button" class="soft remove-order" data-index="'+i+'">REMOVE</button></div>').join('');
+ target.querySelectorAll('.remove-order').forEach(btn=>btn.addEventListener('click',()=>{orderCart.splice(Number(btn.dataset.index),1);renderOrderCart();}));
+}
+document.querySelectorAll('.add-to-order').forEach(btn=>btn.addEventListener('click',()=>{
+ orderCart.push(btn.dataset.product);renderOrderCart();
+ btn.textContent='ADDED TO REQUEST';setTimeout(()=>{btn.textContent='ADD TO ORDER REQUEST';},1300);
+ document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+document.getElementById('sendOrder').addEventListener('click',async()=>{
+ const name=document.getElementById('orderName').value.trim();
+ const email=document.getElementById('orderEmail').value.trim();
+ const phone=document.getElementById('orderPhone').value.trim();
+ const notes=document.getElementById('orderNotes').value.trim();
+ const status=document.getElementById('orderStatus');
+ const button=document.getElementById('sendOrder');
+ if(!orderCart.length){status.textContent='Add at least one watch to your order request.';return;}
+ if(!name||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){status.textContent='Enter your name and a valid email address.';return;}
+ const body=['TIME CRAFT ORDER REQUEST','Name: '+name,'Email: '+email,'Phone: '+phone,'','WATCHES REQUESTED:',...orderCart.map((x,i)=>(i+1)+'. '+x),'','NOTES:',notes,'','Customer understands this is an enquiry, not a confirmed purchase. Confirm item, authenticity, condition, availability, price, shipping and payment before accepting an order.'].join('\\n');
+ await sendEnquiry('TIME CRAFT order request — '+name,body,name,email,button,status);
+});
 /* CUSTOMER EMAIL ENQUIRIES */
 const contactEmail='rubiokane03@gmail.com';
 async function sendEnquiry(subject,body,name,email,button,status){
