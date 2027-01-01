@@ -19,7 +19,7 @@ button:disabled{opacity:.6;cursor:wait}
 .top{position:sticky;top:0;z-index:10;background:#080909ed;border-bottom:1px solid #ffffff18;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .brand{font-weight:bold;letter-spacing:.3em;color:var(--gold2)}
 .brand small{display:block;font-size:8px;letter-spacing:.4em;color:#999;margin-top:5px}
-.nav{display:flex;gap:18px;flex-wrap:wrap}
+.header-search{display:flex;gap:6px;align-items:center;flex:1;max-width:330px;min-width:210px}.header-search input{width:100%;min-width:0;min-height:38px;padding:9px 11px;background:#101612;border:1px solid #465044;color:var(--white);border-radius:2px}.header-search button{min-height:38px;padding:0 12px;background:linear-gradient(110deg,#f0dfb8,#ad8950);border:0;color:#11150f;font-size:10px;font-weight:800;letter-spacing:.08em}.nav{display:flex;gap:18px;flex-wrap:wrap}
 .nav a{font-size:10px;color:#ccc;text-decoration:none;letter-spacing:.1em}
 .nav a:hover,footer a,.info a{color:var(--gold2)}
 .hero{text-align:center;padding:55px 20px 25px}
@@ -468,6 +468,7 @@ footer{border-color:#c9aa7022;color:#92998e}
 <body>
 <header class="top">
  <div class="brand">TIME CRAFT<small>INDEPENDENT WATCH ATELIER</small></div>
+ <div class="header-search"><input id="headerWatchSearch" type="search" placeholder="Search watches or references…" aria-label="Search watches"><button type="button" id="headerSearchGo">SEARCH</button></div>
  <nav class="nav">
   <a href="#builder">WATCH BUILDER</a><a href="#watch-inspiration">SHOP WATCHES</a><a href="#custom">CUSTOM BUILDS</a><a href="#gshock">G-SHOCK</a><a href="#order">MY ORDER</a><a href="#contact">CONTACT</a>
  </nav>
@@ -542,7 +543,7 @@ footer{border-color:#c9aa7022;color:#92998e}
  
  <section class="brand-model-shelf" id="brand-model-shelf">
   <div class="photo-gallery-head"><div class="kicker">THE EXPANDED TIME CRAFT CATALOG</div><h2>Explore 420+ watch references.</h2>
-  <p>Browse model and collection references by brand. Each card shows a real representative watch photograph, with the exact model photo confirmed on request. Each card uses a real representative brand photograph, not a fabricated model-specific image. Where an exact model price is not published here, the card shows a brand retail guide. All prices are negotiable and the exact reference, size, color, authenticity and availability are verified before an order is accepted.</p></div>
+  <p>Search model references by brand or exact reference. Cards display a model-specific official product image only when its matching manufacturer or dealer image has been added and verified. Unverified models are clearly marked; no substitute watch photos are used. Confirm availability and final pricing before ordering.</p></div>
   <div class="model-shelf-tools"><input id="modelShelfSearch" type="search" placeholder="Search all brands and watch models" aria-label="Search watch models"><select id="modelShelfBrand" aria-label="Filter by brand"><option value="all">ALL 14 BRANDS</option></select></div>
   <div id="brandModelSections"></div>
   <p class="photo-credit">Product detail pages open inside TIME CRAFT. Official product images and specifications are shown only where an exact manufacturer reference has been verified.</p>
@@ -1003,42 +1004,42 @@ const modelOptions={
     "SSC961P1",
     "SPB525J1",
     "SRQ057",,
-    "Seiko SMGG21",
-    "Seiko SMGG19",
-    "Seiko SMGG17",
-    "Seiko HFL002",
-    "Seiko SSEH023",
-    "Seiko SSH139",
-    "Seiko SSB453",
-    "Seiko SSH151",
-    "Seiko HAB003",
-    "Seiko HAB002",
-    "Seiko HAB001",
-    "Seiko SUR622",
-    "Seiko SUR618",
-    "Seiko SUR579",
-    "Seiko SWR085",
-    "Seiko SUR531",
-    "Seiko SUR636",
-    "Seiko SUR562",
-    "Seiko SUR444",
-    "Seiko SUR432",
-    "Seiko SWR044",
-    "Seiko SWR048",
-    "Seiko SUR558",
-    "Seiko SUR358",
-    "Seiko SUR356",
-    "Seiko SWR070",
-    "Seiko SUR434",
-    "Seiko SUR620",
-    "Seiko SRPM09",
-    "Seiko HFL001",
-    "Seiko SUT068",
-    "Seiko SRWZ24",
-    "Seiko SUR392",
-    "Seiko SSG021",
-    "Seiko SNE506",
-    "Seiko SSG022"
+    "SMGG21",
+    "SMGG19",
+    "SMGG17",
+    "HFL002",
+    "SSEH023",
+    "SSH139",
+    "SSB453",
+    "SSH151",
+    "HAB003",
+    "HAB002",
+    "HAB001",
+    "SUR622",
+    "SUR618",
+    "SUR579",
+    "SWR085",
+    "SUR531",
+    "SUR636",
+    "SUR562",
+    "SUR444",
+    "SUR432",
+    "SWR044",
+    "SWR048",
+    "SUR558",
+    "SUR358",
+    "SUR356",
+    "SWR070",
+    "SUR434",
+    "SUR620",
+    "SRPM09",
+    "HFL001",
+    "SUT068",
+    "SRWZ24",
+    "SUR392",
+    "SSG021",
+    "SNE506",
+    "SSG022"
   ],
   "G-SHOCK": [
     "DW-5600",
@@ -2947,6 +2948,11 @@ function renderBrandModelShelf(){
  });
 }
 shelfBrand.addEventListener('change',renderBrandModelShelf);shelfSearch.addEventListener('input',renderBrandModelShelf);renderBrandModelShelf();
+const headerWatchSearch=document.getElementById('headerWatchSearch');
+function runHeaderWatchSearch(){shelfSearch.value=headerWatchSearch.value;renderBrandModelShelf();document.getElementById('brand-model-shelf').scrollIntoView({behavior:'smooth',block:'start'});}
+headerWatchSearch.addEventListener('input',()=>{shelfSearch.value=headerWatchSearch.value;renderBrandModelShelf();});
+document.getElementById('headerSearchGo').addEventListener('click',runHeaderWatchSearch);
+headerWatchSearch.addEventListener('keydown',event=>{if(event.key==='Enter')runHeaderWatchSearch();});
 
 const brandSelect=document.getElementById('variantBrand');
 brandSelect.innerHTML=Object.keys(modelOptions).map(name=>'<option value="'+name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+name+'</option>').join('');
