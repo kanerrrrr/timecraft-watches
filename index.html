@@ -432,7 +432,7 @@ function renderOrderCart(){
 }
 document.querySelectorAll('.add-to-order').forEach(btn=>btn.addEventListener('click',()=>{
  orderCart.push(btn.dataset.product);renderOrderCart();
- btn.textContent='ADDED TO REQUEST';setTimeout(()=>{btn.textContent='ADD TO ORDER REQUEST';},1300);
+ btn.textContent='ADDED TO REQUEST';setTimeout(()=>{btn.textContent='ADD TO CART';},1300);
  document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 document.getElementById('sendOrder').addEventListener('click',async()=>{
