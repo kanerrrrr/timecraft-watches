@@ -29,26 +29,8 @@ button:disabled{opacity:.6;cursor:wait}
 .hero p{color:var(--muted);font-size:13px;line-height:1.8;max-width:620px;margin:auto}
 .shell{max-width:1250px;margin:30px auto 70px;padding:0 16px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
 .viewer,.builder,.info,.form-panel{background:linear-gradient(145deg,#151a18,#0d100f);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.viewer-head{padding:17px;border-bottom:1px solid #ffffff15;display:flex;justify-content:space-between;gap:10px}
-.live{font-size:9px;color:#a8c6a5}
-#stage{height:480px;position:relative;overflow:hidden;background:radial-gradient(ellipse,#29362e,#0c100e 75%)}
 @keyframes watchTurn{0%,100%{transform:rotateY(-12deg) rotateZ(-2deg)}50%{transform:rotateY(12deg) rotateZ(2deg)}}
-#watchModel{display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:transparent}
-.watch-illustration{position:relative;width:190px;height:360px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 24px 24px #0009);transition:transform .45s ease}
-.watch-strap{position:absolute;left:50%;transform:translateX(-50%);width:83px;height:360px;border:1px solid #7b6844;border-radius:28px;background:repeating-linear-gradient(90deg,#161a17 0 7px,#222a24 7px 9px,#111512 9px 16px);box-shadow:inset 8px 0 12px #ffffff08,inset -8px 0 12px #0008}
-.watch-face{position:relative;z-index:1;width:174px;height:174px;border-radius:50%;border:8px solid #a58a58;background:radial-gradient(circle at 35% 28%,#33463a,#111713 58%,#080b09 100%);box-shadow:0 0 0 3px #29251c,0 8px 22px #000b,inset 0 0 0 1px #f4e0ad55;display:grid;place-items:center}
-.watch-face:before{content:"";position:absolute;inset:10px;border:1px solid #c9aa6c;border-radius:50%}
-.watch-face:after{content:"";position:absolute;inset:20px;border:1px solid #ffffff20;border-radius:50%}
-.watch-mark{position:absolute;top:24px;color:#e7d4a9;font:8px Georgia,serif;letter-spacing:.22em}
-.watch-hands{position:relative;width:3px;height:57px;background:#ead5a6;border-radius:3px;transform:translateY(-9px);box-shadow:0 0 8px #ead5a655}
-.watch-hands:after{content:"";position:absolute;width:3px;height:42px;background:#f4f0e5;left:7px;top:25px;transform:rotate(48deg);transform-origin:top;border-radius:3px}
-.watch-pin{position:absolute;width:9px;height:27px;right:-14px;top:74px;border:1px solid #a58a58;border-radius:3px;background:linear-gradient(90deg,#5a4a2d,#c9a96c,#5a4a2d)}
-#stage.side-view .watch-illustration{transform:rotateY(58deg) rotateZ(8deg) scale(.9)}
-#stage.front-view .watch-illustration{transform:rotateY(0)}
-.stage-label,.stage-hint{position:absolute;bottom:15px;font-size:9px;color:#aab4aa;pointer-events:none}
-.stage-label{left:15px}.stage-hint{right:15px}
-.viewer-controls{display:flex;gap:7px;justify-content:center;padding:13px;flex-wrap:wrap}
-.soft,.tab{background:#1a211d;border:1px solid #354039;color:#ddd;border-radius:7px;padding:10px 13px;font-size:10px}
+.stage-label{left:15px}.soft,.tab{background:#1a211d;border:1px solid #354039;color:#ddd;border-radius:7px;padding:10px 13px;font-size:10px}
 .soft.active,.tab.active{border-color:var(--gold);color:var(--gold2);background:#30291d}
 .builder{padding:20px}
 .builder h2{font:normal 27px Georgia,serif;margin:7px 0}
@@ -114,9 +96,8 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 .collection-card small{color:var(--gold2);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
 .collection-card strong{font:500 25px 'Playfair Display',Georgia,serif;margin:8px 0}
 .collection-card span{font-size:11px;color:#a8b2a9;max-width:250px}
-.shell{margin-top:48px;gap:20px}
+.shell{display:block;max-width:850px;margin-top:48px;gap:20px}
 .viewer,.builder,.info,.form-panel{border-radius:5px;box-shadow:0 20px 60px #0002}
-#stage{background:radial-gradient(ellipse at 50% 48%,#344638 0%,#1a251d 38%,#0c110e 78%)}
 .builder h2,.below h2{font-family:'Playfair Display',Georgia,serif}
 .soft,.tab{border-radius:3px;letter-spacing:.1em;text-transform:uppercase}
 .primary,.secondary{border-radius:3px;letter-spacing:.13em}
@@ -164,7 +145,7 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 <section class="hero">
  <div class="eyebrow">THE INDEPENDENT WATCH ATELIER</div>
  <h1>Make time<br><em>your own.</em></h1>
- <p>Not another watch off the shelf. A personal design, considered down to the smallest detail. Build your concept, explore the 3D reference and bring your idea to the atelier.</p>
+ <p>Not another watch off the shelf. A personal design, considered down to the smallest detail. Choose the details of your custom watch and send your design request to TIME CRAFT.</p>
  <div class="hero-links"><a class="hero-link primary-link" href="#builder">ENTER THE WATCH BUILDER ↗</a><a class="hero-link" href="#gshock">EXPLORE G-SHOCK STUDIO</a></div>
  <div class="hero-proof"><span>Designed around you</span><span>Detail-led customization</span><span>Made to stand apart</span></div>
 </section>
@@ -201,19 +182,17 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 </section>
 
 <main class="shell" id="builder">
- <section class="viewer">
-  <div class="viewer-head"><span class="kicker">WATCH CONCEPT PREVIEW</span><span class="live">● AUTHENTIC PHOTO GALLERY BELOW</span></div>
+  <div class="viewer-head"><span class="kicker">DESIGN DETAILS</span><span class="live">● AUTHENTIC PHOTO GALLERY BELOW</span></div>
   <div id="stage">
    <div id="watchModel">
-    <div class="preview-empty"><strong>Explore real watch photography below.</strong><p>Official Seiko, G-SHOCK, Rolex and Casio product photos are featured in the inspiration gallery.</p></div>
+    <div class="preview-empty"><strong></strong><p></p></div>
    </div>
-   <div class="stage-label">TIME CRAFT / DESIGN LAB 01</div><div class="stage-hint">REAL WATCH INSPIRATION BELOW</div>
+   <div class="stage-label"></div><div class="stage-hint"></div>
   </div>
   <div class="viewer-controls">
    <button class="soft active" id="spinBtn">AUTO ROTATE</button><button class="soft" id="frontBtn">FRONT VIEW</button><button class="soft" id="sideBtn">SIDE VIEW</button><button class="soft" id="resetBtn">RESET</button>
   </div>
-  <p class="disclaimer" style="padding:0 16px 12px">No product image is displayed until genuine watch photography is added. Builder choices are saved in your design brief.</p>
- </section>
+  <p class="disclaimer" style="padding:0 16px 12px">Your selected components are saved in your design brief.</p>
 
  <section class="builder">
   <div class="kicker">THE CONFIGURATION ROOM</div><h2>Build your watch</h2>
@@ -264,7 +243,7 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 <section class="below" id="atelier-faq">
  <div class="kicker">GOOD TO KNOW</div><h2>Before we make time.</h2>
  <div class="faq-list">
-  <details><summary>Does the 3D preview update with every selection?</summary><p>The preview will use genuine watch photography only. Your selected components are captured in the specification.</p></details>
+  <details><summary>How do I choose my watch components?</summary><p>Use the configuration options to select your preferred case, bezel, dial, hands, crystal, strap and movement. Your choices are captured in the design specification.</p></details>
   <details><summary>Are the displayed parts guaranteed to fit?</summary><p>No. Movement, case, dial, hands, crystal and bracelet compatibility must be checked against supplier technical drawings before any purchase or build is confirmed.</p></details>
   <details><summary>Does sending a design mean I've placed an order?</summary><p>No. It sends a design enquiry only. TIME CRAFT must confirm availability, sourcing, pricing, feasibility and timing separately before an order can be accepted.</p></details>
   <details><summary>Is TIME CRAFT affiliated with Casio or G-SHOCK?</summary><p>No. TIME CRAFT is an independent customization concept and is not affiliated with, endorsed by or sponsored by Casio.</p></details>
@@ -282,8 +261,6 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 </div></div>
 
 <script type="module">
-const stage=document.getElementById('stage');
-const spinBtn=document.getElementById('spinBtn');
 
 const catalog={
 case:{label:'CASE & MATERIAL',options:['38.5mm 316L steel case','316L stainless steel · 40 mm','316L stainless steel · 42 mm','Titanium Grade 2 · 40 mm','Titanium Grade 5 · 42 mm','Black ceramic · 40 mm','Gold-tone steel · 40 mm'],note:'Verify case dimensions, glass and movement fit before ordering.'},
@@ -345,11 +322,6 @@ document.getElementById('shareBtn').addEventListener('click',async()=>{
  }catch(e){}
 });
 
-spinBtn.disabled=true;
-spinBtn.textContent='PHOTO PREVIEW';
-document.getElementById('frontBtn').disabled=true;
-document.getElementById('sideBtn').disabled=true;
-document.getElementById('resetBtn').disabled=true;
 /* CUSTOMER EMAIL ENQUIRIES */
 const contactEmail='rubiokane03@gmail.com';
 async function sendEnquiry(subject,body,name,email,button,status){
