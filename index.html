@@ -264,6 +264,21 @@ footer{border-color:#c9aa7022;color:#92998e}
 .catalog-tab{white-space:nowrap}
 @media(max-width:600px){.model-directory-card .model-photo-link{min-height:120px}.catalog-tabs{justify-content:flex-start}}
 
+
+.brand-model-shelf{max-width:1160px;margin:60px auto 20px;padding:0 22px}
+.model-shelf-tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:22px 0}
+.model-shelf-tools input,.model-shelf-tools select{width:100%;min-height:46px;padding:12px;background:#090d0a;border:1px solid #465044;color:#f3f1eb}
+.model-brand-section{border:1px solid #354138;background:linear-gradient(145deg,#141b15,#0b100c);margin:14px 0;padding:17px}
+.model-brand-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.model-brand-head h3{font:500 25px 'Playfair Display',Georgia,serif;color:var(--gold2);margin:0}
+.model-brand-head a{color:var(--gold2);font-size:10px;letter-spacing:.1em;text-decoration:none}
+.model-name-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.model-name-button{min-height:52px;padding:10px;background:#0b100c;border:1px solid #344034;color:#e9e6dc;text-align:left;font-size:10px;line-height:1.5}
+.model-name-button:hover{border-color:var(--gold);color:var(--gold2)}
+.model-name-button span{display:block;color:#8f9a8f;font-size:8px;letter-spacing:.12em;margin-bottom:3px}
+@media(max-width:700px){.model-name-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.model-shelf-tools{grid-template-columns:1fr}}
+@media(max-width:420px){.model-name-grid{grid-template-columns:1fr}.brand-model-shelf{padding:0 12px}}
+
 </style>
 </head>
 <body>
@@ -340,6 +355,15 @@ footer{border-color:#c9aa7022;color:#92998e}
 <article class="photo-card catalog-card" data-brand="rolex"><img src="https://media.rolex.com/image/upload/q_auto%3Abest/f_auto/c_limit%2Cw_1920/v1791289202/rolexcom/collection/hub/2026/collection-rolex-watches-classic-watches-perpetual-padellone" alt="Official Rolex Padellone collection photograph" loading="lazy"><div class="photo-card-copy"><small>ROLEX · COLLECTION</small><strong>Padellone</strong><span>Reference image from the official Rolex collection. Ask TIME CRAFT about a specific reference.</span><button class="primary add-to-order" type="button" data-product="Rolex Padellone — exact reference to be confirmed">ADD TO ORDER REQUEST</button></div></article>
 <article class="photo-card catalog-card" data-brand="seiko"><img src="https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2025/01/20/21/09/SPB495J1/SPB495J1.png?mh=1200&amp;mw=1200" alt="Official Seiko SPB495J1 product photograph" loading="lazy"><div class="photo-card-copy"><small>SEIKO · PROSPEX</small><strong>SPB495J1</strong><span>Official Seiko product reference. Other Seiko collection families are listed in the category guide below.</span><button class="primary add-to-order" type="button" data-product="Seiko SPB495J1">ADD TO ORDER REQUEST</button></div></article>
 <article class="photo-card catalog-card" data-brand="gshock"><img src="https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-2a2/assets/GA-2100-2A2.png.transform/main-visual-sp/image.png" alt="Official G-SHOCK GA-2100-2A2 product photograph" loading="lazy"><div class="photo-card-copy"><small>G-SHOCK · 2100 SERIES</small><strong>GA-2100-2A2</strong><span>Official Casio product reference. Browse 2100, 5600, 110, MR-G, MT-G and other G-SHOCK families.</span><button class="primary add-to-order" type="button" data-product="G-SHOCK GA-2100-2A2">ADD TO ORDER REQUEST</button></div></article></div>
+ 
+ <section class="brand-model-shelf" id="brand-model-shelf">
+  <div class="photo-gallery-head"><div class="kicker">THE EXPANDED TIME CRAFT CATALOG</div><h2>Explore 420+ watch references.</h2>
+  <p>Browse 30 model and collection names per brand. Select any reference to add it to your order request. These are model-selection references, not claims of live stock; exact reference, size, color, authenticity and availability are verified before an order is accepted.</p></div>
+  <div class="model-shelf-tools"><input id="modelShelfSearch" type="search" placeholder="Search all brands and watch models" aria-label="Search watch models"><select id="modelShelfBrand" aria-label="Filter by brand"><option value="all">ALL 14 BRANDS</option></select></div>
+  <div id="brandModelSections"></div>
+  <p class="photo-credit">For current product photography, exact references and live collections, use the official brand catalogs linked in each section. TIME CRAFT is independent and is not affiliated with or endorsed by the listed brands.</p>
+ </section>
+
  <div class="collection-index">
   <div><strong>SEIKO COLLECTIONS</strong><span>King Seiko · Prospex · Presage · Astron · Seiko 5 Sports · Power Design Project · Coutura · Diamond Collection</span></div>
   <div><strong>G-SHOCK COLLECTIONS</strong><span>2100 Series · 5600 Series · 110 Series · MR-G · MT-G · Full Metal · G-STEEL · Master of G · Move · Frogman</span></div>
@@ -830,37 +854,37 @@ const modelOptions={
     "Frank Sinatra Young at Heart",
     "Archive Series"
   ],
-  "Hamilton": [
-    "Khaki Field Mechanical",
-    "Khaki Field Auto",
-    "Khaki Field Murph",
-    "Khaki Field Expedition",
-    "Khaki Aviation Pilot",
-    "Khaki Aviation X-Wind",
-    "Khaki Aviation Converter",
-    "Khaki Navy Scuba",
-    "Khaki Navy Frogman",
-    "Khaki Navy Pioneer",
-    "Jazzmaster Performer",
-    "Jazzmaster Open Heart",
-    "Jazzmaster Thinline",
-    "Jazzmaster Viewmatic",
-    "Jazzmaster Day Date",
-    "American Classic Intra-Matic",
-    "American Classic Pan Europ",
-    "American Classic Boulton",
-    "Ventura",
-    "Ventura Elvis80",
-    "PSR Digital",
-    "PSR 74",
-    "Broadway Day Date",
-    "Broadway Auto",
-    "Khaki Field Titanium",
-    "Khaki Field King",
-    "Khaki Aviation Pilot Pioneer",
-    "Khaki Navy BeLOWZERO",
-    "Jazzmaster Regulator",
-    "Intra-Matic Chronograph H"
+    "Hamilton": [
+    "Fossil Blue Dive",
+    "Fossil Blue GMT",
+    "Fossil Machine",
+    "Machine Chronograph",
+    "Machine Automatic",
+    "Machine Three-Hand",
+    "Neutra Chronograph",
+    "Neutra Automatic",
+    "Neutra Moonphase",
+    "Townsend",
+    "Townsend Automatic",
+    "Grant Chronograph",
+    "Grant Automatic",
+    "Coachman",
+    "Coachman Chronograph",
+    "Nate",
+    "Nate Chronograph",
+    "Bronson",
+    "Bronson Automatic",
+    "FB-01",
+    "FB-02",
+    "Everett",
+    "Everett Chronograph",
+    "Carraway",
+    "Carraway Automatic",
+    "Minimalist",
+    "Minimalist Slim",
+    "Commuter",
+    "Commuter Chronograph",
+    "Heritage Automatic"
   ],
   "Swatch": [
     "BIG BOLD",
@@ -894,104 +918,134 @@ const modelOptions={
     "MoonSwatch Mission to Pluto",
     "SwatchPAY!"
   ],
-  "NOMOS Glashütte": [
-    "Tangente 33",
-    "Tangente 35",
-    "Tangente 38",
-    "Tangente 2date",
-    "Tangente Sport",
-    "Orion 33",
-    "Orion 38",
-    "Orion neomatik 39",
-    "Metro 33",
-    "Metro 38",
-    "Metro neomatik 41",
-    "Ludwig 33",
-    "Ludwig 35",
-    "Ludwig 38",
-    "Ludwig neomatik 41",
-    "Club Campus 36",
-    "Club Campus 38",
-    "Club Sport neomatik 37",
-    "Club Sport neomatik 39",
-    "Club Sport neomatik 42",
-    "Ahoi 36",
-    "Ahoi 38",
-    "Ahoi neomatik 41",
-    "Minimatik 39",
-    "Autobahn neomatik 41",
-    "Lambda 39",
-    "Lambda 42",
-    "Lux 38",
-    "Tetra 27",
-    "Tetra 29"
+    "NOMOS Glashütte": [
+    "Baltic Aquascaphe Classic",
+    "Aquascaphe Dual-Crown",
+    "Aquascaphe GMT",
+    "Aquascaphe Bronze",
+    "Aquascaphe Titanium",
+    "Aquascaphe MK2",
+    "MR01 Salmon",
+    "MR01 Blue",
+    "MR01 Silver",
+    "Hermétique Tourer",
+    "Hermétique Glacier",
+    "Hermétique Night Mode",
+    "Hermétique Dual Time",
+    "Prismic Stone",
+    "Prismic Aventurine",
+    "Prismic Malachite",
+    "Prismic Lapis Lazuli",
+    "Tricompax Panda",
+    "Tricompax Reverse Panda",
+    "Tricompax Blue",
+    "Bicompax 002",
+    "Bicompax 003",
+    "Bicompax 004",
+    "Bicompax 005",
+    "Bicompax 006",
+    "Bicompax 007",
+    "Bicompax 008",
+    "Bicompax 009",
+    "HMS 002",
+    "HMS 003"
   ],
-  "Oris": [
-    "Aquis Date 36.5",
-    "Aquis Date 41.5",
-    "Aquis Date 43.5",
-    "Aquis Pro 4000m",
-    "Aquis Small Second",
-    "Aquis GMT Date",
-    "Divers Sixty-Five 38",
-    "Divers Sixty-Five 40",
-    "Divers Sixty-Five Chronograph",
-    "Divers Sixty-Five Cotton Candy",
-    "Big Crown Pointer Date",
-    "Big Crown Pointer Date 40",
-    "Big Crown Pointer Date 80th Anniversary",
-    "Big Crown ProPilot",
-    "ProPilot X Calibre 400",
-    "ProPilot X Kermit",
-    "ProPilot Date",
-    "ProPilot Chronograph",
-    "ProPilot Altimeter",
-    "Artelier Date",
-    "Artelier Complication",
-    "Artelier Skeleton",
-    "Artelier Calibre 113",
-    "Rectangular",
-    "Hölstein Edition",
-    "Carysfort Reef Limited Edition",
-    "New York Harbor Limited Edition",
-    "Dat Watt Limited Edition",
-    "Okavango Air Rescue Limited Edition",
-    "Carl Brashear Calibre 401"
+    "Oris": [
+    "Farer Lander IV",
+    "Farer Lander GMT",
+    "Farer Oxley GMT",
+    "Farer Roche GMT",
+    "Farer Meredith GMT",
+    "Farer Cobb III",
+    "Farer Bernina",
+    "Farer Discovery",
+    "Farer Resolute",
+    "Farer Erebus",
+    "Farer Durham",
+    "Farer Mansfield",
+    "Farer Stanhope",
+    "Farer Carnegie",
+    "Farer Halley",
+    "Farer Thurso",
+    "Farer AquaMatic",
+    "Farer AquaMatic Freshwater",
+    "Farer AquaMatic Coral",
+    "Farer AquaMatic Blue",
+    "Farer Endeavour",
+    "Farer Hecla",
+    "Farer Leven",
+    "Farer Exmoor",
+    "Farer Chalcot",
+    "Farer Chrono-Sport",
+    "Farer Segrave",
+    "Farer Cobb Monopusher",
+    "Farer Hopewell",
+    "Farer Moonphase"
   ],
-  "Christopher Ward": [
-    "The Twelve 36",
-    "The Twelve 40",
-    "The Twelve 38 Ti",
-    "The Twelve X",
-    "C60 Trident Pro 300",
-    "C60 Trident Pro 600",
-    "C60 Trident Lumière",
-    "C60 Trident GMT 300",
-    "C63 Sealander Automatic",
-    "C63 Sealander GMT",
-    "C63 Sealander Elite",
-    "C65 Dune Automatic",
-    "C65 Dune GMT",
-    "C65 Aquitaine",
-    "C65 Cranwell Series 2",
-    "C65 Dartmouth Series 2",
-    "C65 Sandhurst Series 2",
-    "C1 Moonphase",
-    "C1 Bel Canto",
-    "C1 Jump Hour",
-    "C1 Worldglow",
-    "C1 Grand Malvern",
-    "C3 Grand Tourer",
-    "C5 Malvern Automatic",
-    "C7 Rapide Chronograph",
-    "C8 Power Reserve Chronometer",
-    "C9 Harrison 5 Day",
-    "C60 #tide",
-    "C60 Atoll 300",
-    "C60 Trident Bronze Pro 300"
+    "Christopher Ward": [
+    "Brew Metric Retro",
+    "Brew Metric Steel",
+    "Brew Metric Black",
+    "Brew Metric Gold",
+    "Brew Metric Automatic",
+    "Brew Retrograph Technicolor",
+    "Brew Retrograph Espresso",
+    "Brew Retrograph Copper",
+    "Brew Retrograph Oxford",
+    "Brew Mastergraph",
+    "Brew 8-Bit",
+    "Brew 8-Bit Diner",
+    "Brew 8-Bit Brew Watch",
+    "Brew Metric Max Gold",
+    "Brew Metric Max Steel",
+    "Brew Metric Max Black",
+    "Brew Metric Max Blue",
+    "Brew Metric Max Green",
+    "Brew Metric Max Orange",
+    "Brew Metric Max Pink",
+    "Brew Metric Max Silver",
+    "Brew Metric Max Two-Tone",
+    "Brew Metric Max Automatic",
+    "Brew Retrograph",
+    "Brew Retrograph Steel",
+    "Brew Retrograph Black",
+    "Brew Retrograph Gold",
+    "Brew Retrograph Blue",
+    "Brew Retrograph Green",
+    "Brew Retrograph Limited Edition"
   ]
 };
+
+const officialCatalogs={
+ "Rolex":"https://www.rolex.com/en-us/watches","Seiko":"https://www.seikowatches.com/us-en/watchfinder",
+ "G-SHOCK":"https://gshock.casio.com/us/products/men/","Casio":"https://www.casio.com/us/watches/",
+ "Citizen":"https://www.citizenwatch.com/us/en/collection/mens/","Timex":"https://timex.com/collections/mens-watches",
+ "Tissot":"https://www.tissotwatches.com/en-us/men.html","Bulova":"https://www.bulova.com/us/en/collection/mens/",
+ "Orient":"https://www.orientwatchusa.com/collections","Fossil":"https://www.fossil.com/en-us/watches/mens-watches/",
+ "Swatch":"https://www.swatch.com/en-us/watches/","Baltic":"https://baltic-watches.com/en/collections",
+ "Farer":"https://farer.com/collections","Brew":"https://www.brew-watches.com/collections"
+};
+const shelfBrand=document.getElementById('modelShelfBrand'),shelfSearch=document.getElementById('modelShelfSearch'),shelfSections=document.getElementById('brandModelSections');
+Object.keys(modelOptions).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;shelfBrand.appendChild(o);});
+function renderBrandModelShelf(){
+ const query=(shelfSearch.value||'').trim().toLowerCase(),filter=shelfBrand.value;shelfSections.innerHTML='';
+ Object.entries(modelOptions).forEach(([brand,models])=>{
+  if(filter!=='all'&&filter!==brand)return;
+  const matches=models.filter(model=>(brand+' '+model).toLowerCase().includes(query));if(!matches.length)return;
+  const section=document.createElement('section');section.className='model-brand-section';
+  const head=document.createElement('div');head.className='model-brand-head';
+  const title=document.createElement('h3');title.textContent=brand+' · '+matches.length+' REFERENCES';
+  const link=document.createElement('a');link.href=officialCatalogs[brand]||'#';link.target='_blank';link.rel='noopener';link.textContent='OFFICIAL CATALOG ↗';
+  head.append(title,link);section.appendChild(head);
+  const grid=document.createElement('div');grid.className='model-name-grid';
+  matches.forEach(model=>{const button=document.createElement('button');button.type='button';button.className='model-name-button';button.dataset.brand=brand;button.dataset.model=model;const label=document.createElement('span');label.textContent='ADD TO ORDER REQUEST';button.append(label,document.createTextNode(model));grid.appendChild(button);});
+  section.appendChild(grid);shelfSections.appendChild(section);
+ });
+}
+shelfBrand.addEventListener('change',renderBrandModelShelf);shelfSearch.addEventListener('input',renderBrandModelShelf);renderBrandModelShelf();
+
 const brandSelect=document.getElementById('variantBrand');
+brandSelect.innerHTML=Object.keys(modelOptions).map(name=>'<option value="'+name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+name+'</option>').join('');
 function refreshModelSuggestions(){document.getElementById('modelSuggestions').innerHTML=modelOptions[brandSelect.value].map(x=>'<option value="'+x.replace(/"/g,'&quot;')+'">').join('');}
 brandSelect.addEventListener('change',refreshModelSuggestions);refreshModelSuggestions();
 document.getElementById('addVariant').addEventListener('click',()=>{
@@ -1004,6 +1058,12 @@ document.getElementById('addVariant').addEventListener('click',()=>{
 
 /* TIME CRAFT ORDER REQUEST CART */
 const orderCart=[];
+document.getElementById('brandModelSections').addEventListener('click',event=>{
+ const button=event.target.closest('.model-name-button');if(!button)return;
+ orderCart.push(button.dataset.brand+' '+button.dataset.model);renderOrderCart();drawCart();
+ button.querySelector('span').textContent='ADDED TO CART';
+});
+
 function renderOrderCart(){
  const target=document.getElementById('orderItems');
  if(!orderCart.length){target.textContent='No watches added yet.';return;}
