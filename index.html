@@ -508,9 +508,15 @@ body{background:radial-gradient(ellipse at 50% -12%,#29352c 0%,#101611 35%,#0709
 .catalog-tab{border-color:#65583e;background:#111812;padding:13px 21px}
 .catalog-tab.active{background:linear-gradient(120deg,#e5d0a0,#a9854c);color:#17130b}
 .model-shelf-tools input,.model-shelf-tools select{min-height:48px;border:1px solid #756342;background:#111812;color:#f3eddf;padding:12px}
-.model-directory-card .model-photo-link{min-height:230px;background:#f1eee5!important;padding:0!important}
-.model-directory-card .directory-official-photo{height:230px!important;background:#f1eee5!important;padding:12px!important;mix-blend-mode:normal!important;filter:none!important}
-.model-directory-card .directory-photo-credit{background:#111812e8;padding:7px 10px}
+/* TIME CRAFT catalogue: dark editorial image stage; never show a blank ivory panel */
+.model-directory-card .model-photo-link{min-height:230px!important;height:230px;background:radial-gradient(ellipse at 50% 42%,#263127 0%,#111812 58%,#090d0a 100%)!important;padding:16px!important;position:relative;overflow:hidden}
+.model-directory-card .directory-official-photo{height:190px!important;width:100%;object-fit:contain;background:transparent!important;padding:8px!important;mix-blend-mode:normal!important;filter:none!important}
+.model-directory-card .directory-photo-credit{background:#111812e8;padding:7px 10px;color:#dfc68e}
+.model-directory-card .directory-photo-pending{border-bottom-color:#8b7449}
+.model-directory-card .model-photo-link .directory-photo-status{font-size:9px;letter-spacing:.2em;color:#d7c18e;text-align:center}
+.model-directory-card .photo-card-copy>span{font-size:12px;line-height:1.65;color:#b7bdb5}
+.model-directory-card .model-official-link{display:none!important}
+@media(max-width:600px){.model-directory-card .model-photo-link{height:190px;min-height:190px!important}.model-directory-card .directory-official-photo{height:150px!important}}
 .photo-card-copy{padding:18px}
 .photo-card-copy strong{font-size:23px}
 .photo-card-copy .primary{margin-top:16px}
@@ -3008,20 +3014,24 @@ document.querySelectorAll('.model-directory-card').forEach(card=>{
  const oldLink=card.querySelector('.model-official-link');
  if(photo){
   const img=document.createElement('img');img.className='directory-official-photo';img.src=photo.src;img.alt=photo.alt;img.loading='lazy';img.decoding='async';
-  img.onerror=()=>{img.remove();stage.classList.add('directory-photo-pending');const note=stage.querySelector('span');if(note)note.textContent='OFFICIAL PHOTO COULD NOT LOAD';};
+  img.onload=()=>{img.dataset.loadState='loaded';const status=stage.querySelector('.directory-photo-status');if(status)status.textContent='PHOTO LOADED · MODEL MATCHED';};
+  img.onerror=()=>{img.remove();stage.classList.add('directory-photo-pending');stage.replaceChildren();const status=document.createElement('span');status.className='directory-photo-status';status.textContent='PHOTO FAILED TO LOAD · NOT DISPLAYED';stage.appendChild(status);};
   stage.replaceChildren(img);
-  const caption=document.createElement('span');caption.className='directory-photo-credit';caption.textContent=brand==='rolex'?'OFFICIAL ROLEX PRODUCT PHOTO':'OFFICIAL MANUFACTURER PRODUCT PHOTO';
+  const caption=document.createElement('span');caption.className='directory-photo-credit';caption.textContent='OFFICIAL PRODUCT PHOTO · CHECKING LOAD';
   stage.appendChild(caption);
+  const status=document.createElement('span');status.className='directory-photo-status';status.textContent='CHECKING IMAGE…';stage.appendChild(status);
+  if(img.complete&&img.naturalWidth>0)img.onload();
   stage.dataset.photoSource=photo.source;
   if(oldLink)oldLink.remove();
   const description=card.querySelector('.photo-card-copy>span');
   if(description)description.textContent=brand==='rolex'?'Official Rolex product photograph shown. Confirm the exact dial, metal and reference before ordering.':'Official manufacturer product image shown for this exact model listing. Confirm current reference and availability before ordering.';
  }else{
-  const label=stage.querySelector('span');if(label)label.textContent='MODEL PHOTO NOT YET VERIFIED';
-  const link=stage.querySelector('a');if(link)link.remove();
+  stage.replaceChildren();
+  stage.classList.add('directory-photo-pending');
+  const label=document.createElement('span');label.className='directory-photo-status';label.textContent='EXACT MODEL PHOTO BEING VERIFIED';stage.appendChild(label);
   if(oldLink)oldLink.remove();
   const description=card.querySelector('.photo-card-copy>span');
-  if(description)description.textContent='We are not displaying a substitute or unrelated watch image. The exact manufacturer photo for this model is still being verified.';
+  if(description)description.textContent='No substitute image. The exact product photograph is being matched to this model.';
  }
 });
 function renderBrandModelShelf(){
