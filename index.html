@@ -2940,7 +2940,10 @@ const directoryOfficialPhotos={
 document.querySelectorAll('.model-directory-card').forEach(card=>{
  const brand=(card.dataset.brand||'').toLowerCase();
  const model=card.querySelector('.photo-card-copy strong')?.textContent?.trim()||'';
- const photo=directoryOfficialPhotos[brand+'|'+model];
+ const detailBrand=brand==='gshock'?'G-SHOCK':brand==='casio'?'Casio':brand.charAt(0).toUpperCase()+brand.slice(1);
+ const detail=verifiedWatchDetails[detailBrand+'|'+model]||null;
+ const detailPhoto=detail&&detail.images&&detail.images.length?{src:detail.images[0][1],alt:detail.title+' — official manufacturer product image',source:detail.sourceUrl||detail.source||'Manufacturer product listing'}:null;
+ const photo=directoryOfficialPhotos[brand+'|'+model]||detailPhoto;
  const stage=card.querySelector('.model-photo-link');
  if(!stage)return;
  const oldLink=card.querySelector('.model-official-link');
@@ -2948,12 +2951,12 @@ document.querySelectorAll('.model-directory-card').forEach(card=>{
   const img=document.createElement('img');img.className='directory-official-photo';img.src=photo.src;img.alt=photo.alt;img.loading='lazy';img.decoding='async';
   img.onerror=()=>{img.remove();stage.classList.add('directory-photo-pending');const note=stage.querySelector('span');if(note)note.textContent='OFFICIAL PHOTO COULD NOT LOAD';};
   stage.replaceChildren(img);
-  const caption=document.createElement('span');caption.className='directory-photo-credit';caption.textContent='OFFICIAL ROLEX PRODUCT PHOTO';
+  const caption=document.createElement('span');caption.className='directory-photo-credit';caption.textContent=brand==='rolex'?'OFFICIAL ROLEX PRODUCT PHOTO':'OFFICIAL MANUFACTURER PRODUCT PHOTO';
   stage.appendChild(caption);
   stage.dataset.photoSource=photo.source;
   if(oldLink)oldLink.remove();
   const description=card.querySelector('.photo-card-copy>span');
-  if(description)description.textContent='Official Rolex product photograph shown. This is one current manufacturer configuration; confirm the exact dial, metal and reference before ordering.';
+  if(description)description.textContent=brand==='rolex'?'Official Rolex product photograph shown. Confirm the exact dial, metal and reference before ordering.':'Official manufacturer product image shown for this exact model listing. Confirm current reference and availability before ordering.';
  }else{
   const label=stage.querySelector('span');if(label)label.textContent='MODEL PHOTO NOT YET VERIFIED';
   const link=stage.querySelector('a');if(link)link.remove();
@@ -2992,10 +2995,35 @@ function renderBrandModelShelf(){
 }
 shelfBrand.addEventListener('change',renderBrandModelShelf);shelfSearch.addEventListener('input',renderBrandModelShelf);renderBrandModelShelf();
 const headerWatchSearch=document.getElementById('headerWatchSearch');
-function runHeaderWatchSearch(){shelfSearch.value=headerWatchSearch.value;renderBrandModelShelf();document.getElementById('brand-model-shelf').scrollIntoView({behavior:'smooth',block:'start'});}
-headerWatchSearch.addEventListener('input',()=>{shelfSearch.value=headerWatchSearch.value;renderBrandModelShelf();});
+const mainCatalogueCards=[...document.querySelectorAll('.model-directory-card')];
+const headerSearchStatus=document.createElement('p');headerSearchStatus.className='note';headerSearchStatus.setAttribute('role','status');headerSearchStatus.setAttribute('aria-live','polite');headerWatchSearch.parentElement.insertAdjacentElement('afterend',headerSearchStatus);
+function runHeaderWatchSearch(){
+ const q=(headerWatchSearch.value||'').trim().toLowerCase();
+ let visible=0;
+ mainCatalogueCards.forEach(card=>{
+  const brand=(card.dataset.brand||'').toLowerCase();
+  const model=card.querySelector('.photo-card-copy strong')?.textContent?.trim()||'';
+  const match=!q||(brand+' '+model).toLowerCase().includes(q);
+  card.hidden=!match;if(match)visible++;
+ });
+ shelfSearch.value=headerWatchSearch.value;renderBrandModelShelf();
+ const shelfCount=document.querySelectorAll('#brandModelSections .model-name-button').length;
+ headerSearchStatus.textContent=q?(visible+shelfCount)+' matching catalogue entries found.':'Showing all catalogue entries.';
+ document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});
+}
+headerWatchSearch.addEventListener('input',()=>{
+ const q=(headerWatchSearch.value||'').trim().toLowerCase();
+ mainCatalogueCards.forEach(card=>{
+  const brand=(card.dataset.brand||'').toLowerCase();
+  const model=card.querySelector('.photo-card-copy strong')?.textContent?.trim()||'';
+  card.hidden=!!q&&!(brand+' '+model).toLowerCase().includes(q);
+ });
+ shelfSearch.value=headerWatchSearch.value;renderBrandModelShelf();
+ const count=mainCatalogueCards.filter(card=>!card.hidden).length+document.querySelectorAll('#brandModelSections .model-name-button').length;
+ headerSearchStatus.textContent=q?count+' matching catalogue entries found.':'Showing all catalogue entries.';
+});
 document.getElementById('headerSearchGo').addEventListener('click',runHeaderWatchSearch);
-headerWatchSearch.addEventListener('keydown',event=>{if(event.key==='Enter')runHeaderWatchSearch();});
+headerWatchSearch.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();runHeaderWatchSearch();}});
 
 const brandSelect=document.getElementById('variantBrand');
 brandSelect.innerHTML=Object.keys(modelOptions).map(name=>'<option value="'+name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+name+'</option>').join('');
