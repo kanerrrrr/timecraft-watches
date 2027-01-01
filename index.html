@@ -133,13 +133,31 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 @media(max-width:760px){.hero{min-height:460px}.collection-grid{grid-template-columns:1fr}.collection-card{min-height:165px}.top{gap:12px}.nav{gap:12px}.hero-proof{gap:12px}.shell{margin-top:25px}}
 @media(max-width:500px){.nav a{font-size:8px}.hero h1{font-size:52px}.hero{padding:70px 18px 55px}.hero-proof{font-size:8px}}
 
+
+/* AUTHENTIC WATCH PHOTO GALLERY */
+.photo-gallery{max-width:1160px;margin:0 auto;padding:58px 22px 12px}
+.photo-gallery-head{text-align:center;margin:0 auto 26px}
+.photo-gallery-head h2{font:500 clamp(32px,5vw,48px) 'Playfair Display',Georgia,serif;margin:12px 0}
+.photo-gallery-head p{font-size:12px;line-height:1.7;color:var(--muted);max-width:650px;margin:auto}
+.photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.photo-card{display:flex;flex-direction:column;min-width:0;border:1px solid #354138;background:#101612;text-decoration:none;color:var(--white);transition:transform .2s,border-color .2s}
+.photo-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.photo-card img{width:100%;height:260px;object-fit:contain;background:linear-gradient(145deg,#f5f4ef,#d9d8d2);display:block;padding:12px}
+.photo-card-copy{padding:15px}
+.photo-card-copy small{font-size:9px;letter-spacing:.18em;color:var(--gold2);text-transform:uppercase}
+.photo-card-copy strong{display:block;font:500 20px 'Playfair Display',Georgia,serif;margin:7px 0}
+.photo-card-copy span{font-size:10px;color:#aab4aa;line-height:1.6}
+.photo-credit{font-size:9px;color:#78847a;text-align:center;line-height:1.7;margin:15px auto 0;max-width:800px}
+@media(max-width:850px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card img{height:240px}}
+@media(max-width:480px){.photo-grid{gap:9px}.photo-card img{height:185px;padding:7px}.photo-card-copy{padding:11px}.photo-card-copy strong{font-size:17px}}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="brand">TIME CRAFT<small>INDEPENDENT WATCH ATELIER</small></div>
  <nav class="nav">
-  <a href="#builder">WATCH BUILDER</a><a href="#gshock">G-SHOCK</a><a href="#custom">CUSTOM ORDER</a><a href="#contact">CONTACT</a>
+  <a href="#builder">WATCH BUILDER</a><a href="#watch-inspiration">INSPIRATION</a><a href="#gshock">G-SHOCK</a><a href="#custom">CUSTOM ORDER</a><a href="#contact">CONTACT</a>
  </nav>
 </header>
 
@@ -159,14 +177,41 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
  </div>
 </section>
 
+<section class="photo-gallery" id="watch-inspiration">
+ <div class="photo-gallery-head">
+  <div class="kicker">REAL WATCHES · OFFICIAL PRODUCT PHOTOGRAPHY</div>
+  <h2>Find your inspiration.</h2>
+  <p>A few real watches from the brands that inspire the TIME CRAFT design studio. Select a photo to visit that brand's official product page.</p>
+ </div>
+ <div class="photo-grid">
+  <a class="photo-card" href="https://www.seikowatches.com/us-en/products/presage/spb495j1" target="_blank" rel="noopener noreferrer">
+   <img src="https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2025/01/20/21/09/SPB495J1/SPB495J1.png?mh=1200&amp;mw=1200" alt="Seiko Presage SPB495 with white enamel dial and black leather strap" loading="lazy">
+   <div class="photo-card-copy"><small>SEIKO · PRESAGE</small><strong>Classic Enamel</strong><span>SPB495 · White enamel dial</span></div>
+  </a>
+  <a class="photo-card" href="https://www.casio.com/us/watches/gshock/product.GA-2100-2A2/" target="_blank" rel="noopener noreferrer">
+   <img src="https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-2a2/assets/GA-2100-2A2.png.transform/main-visual-sp/image.png" alt="Blue Casio G-SHOCK GA-2100-2A2" loading="lazy">
+   <div class="photo-card-copy"><small>G-SHOCK · 2100 SERIES</small><strong>Blue Carbon Core</strong><span>GA-2100-2A2 · Analog-digital</span></div>
+  </a>
+  <a class="photo-card" href="https://www.rolex.com/watches" target="_blank" rel="noopener noreferrer">
+   <img src="https://media.rolex.com/image/upload/q_auto%3Abest/f_auto/c_limit%2Cw_1920/v1775074869/rolexcom/094398bf1f99/collection/hub/watches-2026-land-dweller-hub-portrait" alt="Rolex Land-Dweller official collection photograph" loading="lazy">
+   <div class="photo-card-copy"><small>ROLEX · COLLECTION</small><strong>Land-Dweller</strong><span>Official Rolex collection image</span></div>
+  </a>
+  <a class="photo-card" href="https://www.casio.com/us/watches/casio/product.A168WA-1/ak/" target="_blank" rel="noopener noreferrer">
+   <img src="https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/A/A1/A16/A168WA-1/us-assets/A168W-1.png.transform/main-visual-sp/image.png" alt="Casio Vintage A168W-1 silver digital watch" loading="lazy">
+   <div class="photo-card-copy"><small>CASIO · VINTAGE</small><strong>Digital Classic</strong><span>A168W-1 · Silver-tone bracelet</span></div>
+  </a>
+ </div>
+ <p class="photo-credit">Product photos are hosted by their respective brands and remain their property. TIME CRAFT is an independent project and is not affiliated with or endorsed by Seiko, Casio, G-SHOCK or Rolex.</p>
+</section>
+
 <main class="shell" id="builder">
  <section class="viewer">
-  <div class="viewer-head"><span class="kicker">WATCH CONCEPT PREVIEW</span><span class="live">● ORIGINAL CSS ARTWORK</span></div>
+  <div class="viewer-head"><span class="kicker">WATCH CONCEPT PREVIEW</span><span class="live">● AUTHENTIC PHOTO GALLERY BELOW</span></div>
   <div id="stage">
    <div id="watchModel">
-    <div class="preview-empty"><strong>Real watches. Real photography.</strong><p>Authentic product photos will appear here. No AI images, mockups or illustrations.</p></div>
+    <div class="preview-empty"><strong>Explore real watch photography below.</strong><p>Official Seiko, G-SHOCK, Rolex and Casio product photos are featured in the inspiration gallery.</p></div>
    </div>
-   <div class="stage-label">TIME CRAFT / DESIGN LAB 01</div><div class="stage-hint">WAITING FOR AUTHENTIC WATCH PHOTOS</div>
+   <div class="stage-label">TIME CRAFT / DESIGN LAB 01</div><div class="stage-hint">REAL WATCH INSPIRATION BELOW</div>
   </div>
   <div class="viewer-controls">
    <button class="soft active" id="spinBtn">AUTO ROTATE</button><button class="soft" id="frontBtn">FRONT VIEW</button><button class="soft" id="sideBtn">SIDE VIEW</button><button class="soft" id="resetBtn">RESET</button>
