@@ -284,6 +284,12 @@ footer{border-color:#c9aa7022;color:#92998e}
 @media(max-width:700px){.model-name-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.model-shelf-tools{grid-template-columns:1fr}.model-name-button img{height:165px}}
 @media(max-width:420px){.model-name-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-model-shelf{padding:0 12px}.model-name-button img{height:135px}.model-name-copy{padding:10px;min-height:120px}.model-name-copy .model-title{font-size:14px}}
 
+
+.model-name-copy .model-price{font-size:11px;line-height:1.55;letter-spacing:.025em;color:#ead5a6;font-weight:700}
+.model-name-copy .model-photo-note{font-size:8px;line-height:1.5;color:#9aa397}
+.model-name-copy .model-price-link{font-size:8px;letter-spacing:.08em;color:#c9aa70;text-decoration:none;margin-top:3px}
+.model-name-copy .model-price-link:hover{color:#f0dfb8;text-decoration:underline}
+.price-guide-disclosure{max-width:850px;margin:0 auto 22px;padding:14px 16px;border:1px solid #5a4a30;background:#151810;color:#b7b8a9;font-size:10px;line-height:1.8;text-align:center}
 </style>
 </head>
 <body>
@@ -1082,9 +1088,41 @@ function renderBrandModelShelf(){
    const copy=document.createElement('div');copy.className='model-name-copy';
    const label=document.createElement('span');label.className='model-action';label.textContent='ADD TO ORDER REQUEST';
    const title=document.createElement('strong');title.className='model-title';title.textContent=model;
-   const price=document.createElement('span');price.className='model-price';price.textContent='PRICE ON REQUEST';
-   const note=document.createElement('span');note.className='model-photo-note';note.textContent='Representative '+brand+' image · exact model photo to be confirmed';
-   copy.append(label,title,price,note);button.append(photo,copy);grid.appendChild(button);
+   const exactPrices={
+    'Casio|F-91W-1':'$29.95',
+    'G-SHOCK|GA-2100':'$110',
+    'Rolex|Submariner':'From $10,050',
+    'Rolex|Submariner Date':'From $11,350',
+    'Rolex|Oyster Perpetual 28':'From $6,600',
+    'Rolex|Oyster Perpetual 31':'From $6,850',
+    'Rolex|Oyster Perpetual 36':'From $7,400',
+    'Rolex|Oyster Perpetual 41':'From $7,700',
+    'Brew|Brew Metric Retro':'$475',
+    'Farer|Farer Lander IV':'$1,575'
+   };
+   const priceGuides={
+    'Rolex':'$6,600–$50,900',
+    'Seiko':'$250–$2,950',
+    'G-SHOCK':'$30–$880',
+    'Casio':'$30–$880',
+    'Citizen':'$295–$1,525',
+    'Timex':'$73–$299',
+    'Tissot':'$350–$2,150',
+    'Bulova':'$350–$950',
+    'Orient':'$275–$605',
+    'Fossil':'$120–$295',
+    'Swatch':'$95–$445',
+    'Baltic':'$409–$707',
+    'Farer':'$1,575–$1,895',
+    'Brew':'$375–$495'
+   };
+   const exactKey=brand+'|'+model;
+   const price=document.createElement('span');price.className='model-price';
+   price.textContent=(exactPrices[exactKey]||('Brand retail guide: '+(priceGuides[brand]||'See official catalog')))+' · Price is negotiable';
+   const note=document.createElement('span');note.className='model-photo-note';
+   note.textContent=exactPrices[exactKey]?'Published price for this reference · verify exact variant and availability':'Brand-wide retail guide, not an exact model quote · exact reference and variant affect price';
+   const priceLink=document.createElement('a');priceLink.className='model-price-link';priceLink.href=officialCatalogs[brand]||'#';priceLink.target='_blank';priceLink.rel='noopener';priceLink.textContent='CHECK BRAND CATALOG / CURRENT PRICE ↗';
+   copy.append(label,title,price,note,priceLink);button.append(photo,copy);grid.appendChild(button);
   });
   section.appendChild(grid);shelfSections.appendChild(section);
  });
