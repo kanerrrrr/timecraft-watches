@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080909">
 <title>TIME CRAFT — Build Your Time</title>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
 <style>
 :root{--bg:#080909;--panel:#111614;--gold:#d5b36b;--gold2:#f1d99c;--white:#f5f4ef;--muted:#9ba39d;--line:#29302d}
 *{box-sizing:border-box}
@@ -32,7 +32,19 @@ button:disabled{opacity:.6;cursor:wait}
 .viewer-head{padding:17px;border-bottom:1px solid #ffffff15;display:flex;justify-content:space-between;gap:10px}
 .live{font-size:9px;color:#a8c6a5}
 #stage{height:480px;position:relative;overflow:hidden;background:radial-gradient(ellipse,#29362e,#0c100e 75%)}
-#watchModel{display:block;width:100%;height:100%;background:transparent;--poster-color:transparent}
+@keyframes watchTurn{0%,100%{transform:rotateY(-12deg) rotateZ(-2deg)}50%{transform:rotateY(12deg) rotateZ(2deg)}}
+#watchModel{display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:transparent}
+.watch-illustration{position:relative;width:190px;height:360px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 24px 24px #0009);transition:transform .45s ease}
+.watch-strap{position:absolute;left:50%;transform:translateX(-50%);width:83px;height:360px;border:1px solid #7b6844;border-radius:28px;background:repeating-linear-gradient(90deg,#161a17 0 7px,#222a24 7px 9px,#111512 9px 16px);box-shadow:inset 8px 0 12px #ffffff08,inset -8px 0 12px #0008}
+.watch-face{position:relative;z-index:1;width:174px;height:174px;border-radius:50%;border:8px solid #a58a58;background:radial-gradient(circle at 35% 28%,#33463a,#111713 58%,#080b09 100%);box-shadow:0 0 0 3px #29251c,0 8px 22px #000b,inset 0 0 0 1px #f4e0ad55;display:grid;place-items:center}
+.watch-face:before{content:"";position:absolute;inset:10px;border:1px solid #c9aa6c;border-radius:50%}
+.watch-face:after{content:"";position:absolute;inset:20px;border:1px solid #ffffff20;border-radius:50%}
+.watch-mark{position:absolute;top:24px;color:#e7d4a9;font:8px Georgia,serif;letter-spacing:.22em}
+.watch-hands{position:relative;width:3px;height:57px;background:#ead5a6;border-radius:3px;transform:translateY(-9px);box-shadow:0 0 8px #ead5a655}
+.watch-hands:after{content:"";position:absolute;width:3px;height:42px;background:#f4f0e5;left:7px;top:25px;transform:rotate(48deg);transform-origin:top;border-radius:3px}
+.watch-pin{position:absolute;width:9px;height:27px;right:-14px;top:74px;border:1px solid #a58a58;border-radius:3px;background:linear-gradient(90deg,#5a4a2d,#c9a96c,#5a4a2d)}
+#stage.side-view .watch-illustration{transform:rotateY(58deg) rotateZ(8deg) scale(.9)}
+#stage.front-view .watch-illustration{transform:rotateY(0)}
 .stage-label,.stage-hint{position:absolute;bottom:15px;font-size:9px;color:#aab4aa;pointer-events:none}
 .stage-label{left:15px}.stage-hint{right:15px}
 .viewer-controls{display:flex;gap:7px;justify-content:center;padding:13px;flex-wrap:wrap}
@@ -149,18 +161,17 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 
 <main class="shell" id="builder">
  <section class="viewer">
-  <div class="viewer-head"><span class="kicker">LIVE 3D ATELIER PREVIEW</span><span class="live">● REALTIME 3D VIEWER</span></div>
+  <div class="viewer-head"><span class="kicker">WATCH CONCEPT PREVIEW</span><span class="live">● ORIGINAL CSS ARTWORK</span></div>
   <div id="stage">
-   <model-viewer id="watchModel" src="https://cdn.mint.gg/owned-artifacts/9ee044eb121e5cee7c38350294c0ff8727b41d96e0efd6894c5f38baee7ab42e" alt="Detailed black dial wristwatch with metal bracelet" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="auto" shadow-intensity="1.2" exposure="1.05" environment-image="neutral" camera-orbit="35deg 70deg 3.2m" min-camera-orbit="auto auto 2m" max-camera-orbit="auto auto 8m" touch-action="pan-y">
-    <div slot="poster" style="padding:25px;color:#d5b36b">Loading 3D watch…</div>
-    <button slot="ar-button" class="soft">VIEW IN YOUR SPACE</button>
-   </model-viewer>
-   <div class="stage-label">TIME CRAFT / DESIGN LAB 01</div><div class="stage-hint">DRAG TO ROTATE · PINCH TO ZOOM</div>
+   <div id="watchModel" role="img" aria-label="Original CSS illustration of a TIME CRAFT watch concept">
+    <div class="watch-illustration"><div class="watch-strap"></div><div class="watch-face"><span class="watch-mark">TIME CRAFT</span><span class="watch-hands"></span></div><span class="watch-pin"></span></div>
+   </div>
+   <div class="stage-label">TIME CRAFT / DESIGN LAB 01</div><div class="stage-hint">CONCEPT ILLUSTRATION · NO PRODUCT PHOTO</div>
   </div>
   <div class="viewer-controls">
    <button class="soft active" id="spinBtn">AUTO ROTATE</button><button class="soft" id="frontBtn">FRONT VIEW</button><button class="soft" id="sideBtn">SIDE VIEW</button><button class="soft" id="resetBtn">RESET</button>
   </div>
-  <p class="disclaimer" style="padding:0 16px 12px">This is a realistic reference model. Builder choices are saved in your design brief; they do not physically change this 3D model.</p>
+  <p class="disclaimer" style="padding:0 16px 12px">This is an original CSS illustration, not a photograph or a product render. Builder choices are saved in your design brief and do not alter this illustration.</p>
  </section>
 
  <section class="builder">
@@ -212,7 +223,7 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 <section class="below" id="atelier-faq">
  <div class="kicker">GOOD TO KNOW</div><h2>Before we make time.</h2>
  <div class="faq-list">
-  <details><summary>Does the 3D preview update with every selection?</summary><p>The viewer is a reference model to help you explore the design. Your selected components are captured in the specification, but they do not currently alter the 3D geometry or materials.</p></details>
+  <details><summary>Does the 3D preview update with every selection?</summary><p>The preview is an original CSS illustration, not a photograph or product render. Your selected components are captured in the specification, but do not change the illustration.</p></details>
   <details><summary>Are the displayed parts guaranteed to fit?</summary><p>No. Movement, case, dial, hands, crystal and bracelet compatibility must be checked against supplier technical drawings before any purchase or build is confirmed.</p></details>
   <details><summary>Does sending a design mean I've placed an order?</summary><p>No. It sends a design enquiry only. TIME CRAFT must confirm availability, sourcing, pricing, feasibility and timing separately before an order can be accepted.</p></details>
   <details><summary>Is TIME CRAFT affiliated with Casio or G-SHOCK?</summary><p>No. TIME CRAFT is an independent customization concept and is not affiliated with, endorsed by or sponsored by Casio.</p></details>
@@ -230,7 +241,7 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 </div></div>
 
 <script type="module">
-const model=document.getElementById('watchModel');
+const stage=document.getElementById('stage');
 const spinBtn=document.getElementById('spinBtn');
 
 const catalog={
@@ -293,52 +304,27 @@ document.getElementById('shareBtn').addEventListener('click',async()=>{
  }catch(e){}
 });
 
+let spinning=true;
 spinBtn.addEventListener('click',()=>{
- const spinning=model.hasAttribute('auto-rotate');
- if(spinning)model.removeAttribute('auto-rotate');else model.setAttribute('auto-rotate','');
- spinBtn.classList.toggle('active',!spinning);
+ spinning=!spinning;
+ stage.querySelector('.watch-illustration').style.animation=spinning?'watchTurn 7s ease-in-out infinite':'none';
+ spinBtn.classList.toggle('active',spinning);
 });
 document.getElementById('frontBtn').addEventListener('click',()=>{
- model.setAttribute('camera-orbit','0deg 75deg 3.2m');
- model.setAttribute('auto-rotate','');spinBtn.classList.add('active');
+ stage.classList.remove('side-view');stage.classList.add('front-view');
+ stage.querySelector('.watch-illustration').style.animation='none';
+ spinning=false;spinBtn.classList.remove('active');
 });
 document.getElementById('sideBtn').addEventListener('click',()=>{
- model.setAttribute('camera-orbit','90deg 75deg 3.2m');
- model.removeAttribute('auto-rotate');spinBtn.classList.remove('active');
+ stage.classList.remove('front-view');stage.classList.add('side-view');
+ stage.querySelector('.watch-illustration').style.animation='none';
+ spinning=false;spinBtn.classList.remove('active');
 });
 document.getElementById('resetBtn').addEventListener('click',()=>{
- model.setAttribute('camera-orbit','35deg 70deg 3.2m');
- model.setAttribute('auto-rotate','');spinBtn.classList.add('active');
+ stage.classList.remove('side-view','front-view');
+ stage.querySelector('.watch-illustration').style.animation='watchTurn 7s ease-in-out infinite';
+ spinning=true;spinBtn.classList.add('active');
 });
-model.addEventListener('error',()=>console.warn('The 3D model could not load. Check the model URL or network connection.'));
-
-// Keep a draft locally on this device so a visitor can return to their design.
-try {
- const saved = JSON.parse(localStorage.getItem('time-craft-design-v1') || 'null');
- if (saved && saved.state) Object.keys(catalog).forEach(k => { if (saved.state[k] && catalog[k].options.includes(saved.state[k])) state[k] = saved.state[k]; });
- if (saved && typeof saved.engraving === 'string') state.engraving = saved.engraving.slice(0,24);
-} catch (e) {}
-function persistDesign() {
- try { localStorage.setItem('time-craft-design-v1', JSON.stringify({state,engraving:state.engraving,updatedAt:new Date().toISOString()})); } catch(e) {}
-}
-const originalRenderFields = renderFields;
-renderFields = function() {
- originalRenderFields();
- const choice = document.getElementById('choice');
- if (choice) choice.addEventListener('change', persistDesign);
- const engraving = document.getElementById('engrave');
- if (engraving) engraving.addEventListener('input', persistDesign);
-};
-document.getElementById('fields').addEventListener('change', persistDesign);
-document.getElementById('specBtn').insertAdjacentHTML('afterend','<button class="secondary" id="downloadSpec" type="button" style="grid-column:1/-1">DOWNLOAD DESIGN BRIEF</button>');
-document.getElementById('downloadSpec').addEventListener('click',()=>{
- const blob = new Blob([specification()],{type:'text/plain;charset=utf-8'});
- const url = URL.createObjectURL(blob); const a=document.createElement('a');
- a.href=url;a.download='TIME CRAFT-watch-design.txt';a.click();URL.revokeObjectURL(url);
-});
-document.getElementById('specBtn').addEventListener('click',persistDesign);
-renderFields();
-
 /* CUSTOMER EMAIL ENQUIRIES */
 const contactEmail='rubiokane03@gmail.com';
 async function sendEnquiry(subject,body,name,email,button,status){
