@@ -420,6 +420,49 @@ footer{border-color:#c9aa7022;color:#92998e}
 @media(max-width:720px){.detail-layout{grid-template-columns:1fr}.detail-gallery figure:first-child img{height:320px}.detail-gallery img{height:210px}.model-card-image{height:185px}}
 @media(max-width:460px){.watch-product-detail{padding:17px 13px;margin:25px 10px}.detail-gallery{gap:8px}.detail-gallery figure:first-child img{height:270px}.detail-gallery img{height:165px}.model-card-image{height:150px}}
 
+
+/* FINAL PRODUCT PHOTO FIX — remove light photo panels visually and show complete watches */
+.photo-card,
+.model-name-button,
+.checkout-watch,
+.detail-gallery figure,
+.cart-line,
+.order-watch-line{
+  background:radial-gradient(ellipse at 50% 38%,#344137 0%,#202a23 44%,#111813 82%,#090e0b 100%) !important;
+}
+.photo-card img,
+.model-name-button img,
+.checkout-watch img,
+.detail-gallery figure img,
+.cart-line img,
+.order-watch-line img{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  object-fit:contain !important;
+  object-position:center center !important;
+  background:transparent !important;
+  mix-blend-mode:multiply;
+  filter:brightness(1.18) contrast(1.08);
+}
+.photo-card img{height:280px !important;padding:3px !important}
+.model-name-button img{height:225px !important;padding:3px !important}
+.checkout-watch img{width:86px !important;height:96px !important;padding:2px !important}
+.detail-gallery figure img{width:100%;height:300px !important;padding:4px !important}
+.cart-line img,.order-watch-line img{width:58px;height:58px;padding:2px}
+.detail-gallery figure{overflow:hidden}
+@media(max-width:850px){
+  .photo-card img{height:245px !important}
+  .model-name-button img{height:190px !important}
+  .detail-gallery figure img{height:260px !important}
+}
+@media(max-width:480px){
+  .photo-card img{height:205px !important;padding:2px !important}
+  .model-name-button img{height:165px !important;padding:2px !important}
+  .detail-gallery figure img{height:225px !important;padding:2px !important}
+}
+
 </style>
 </head>
 <body>
