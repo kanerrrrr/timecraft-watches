@@ -272,12 +272,17 @@ footer{border-color:#c9aa7022;color:#92998e}
 .model-brand-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .model-brand-head h3{font:500 25px 'Playfair Display',Georgia,serif;color:var(--gold2);margin:0}
 .model-brand-head a{color:var(--gold2);font-size:10px;letter-spacing:.1em;text-decoration:none}
-.model-name-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.model-name-button{min-height:52px;padding:10px;background:#0b100c;border:1px solid #344034;color:#e9e6dc;text-align:left;font-size:10px;line-height:1.5}
-.model-name-button:hover{border-color:var(--gold);color:var(--gold2)}
-.model-name-button span{display:block;color:#8f9a8f;font-size:8px;letter-spacing:.12em;margin-bottom:3px}
-@media(max-width:700px){.model-name-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.model-shelf-tools{grid-template-columns:1fr}}
-@media(max-width:420px){.model-name-grid{grid-template-columns:1fr}.brand-model-shelf{padding:0 12px}}
+.model-name-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.model-name-button{display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:0;background:#101612;border:1px solid #354138;color:#e9e6dc;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s}
+.model-name-button:hover{transform:translateY(-3px);border-color:var(--gold);color:var(--gold2)}
+.model-name-button img{display:block;width:100%;height:190px;object-fit:contain;padding:12px;background:linear-gradient(145deg,#f5f4ef,#d9d8d2)}
+.model-name-copy{display:flex;flex-direction:column;gap:7px;padding:13px;min-height:112px}
+.model-name-copy .model-action{color:#9eaa9f;font-size:8px;letter-spacing:.12em}
+.model-name-copy .model-title{font:500 16px 'Playfair Display',Georgia,serif;color:#f0dfb8;line-height:1.3}
+.model-name-copy .model-price{font-size:10px;letter-spacing:.08em;color:#c8a66a;font-weight:700}
+.model-name-copy .model-photo-note{font-size:8px;line-height:1.4;color:#89948b}
+@media(max-width:700px){.model-name-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.model-shelf-tools{grid-template-columns:1fr}.model-name-button img{height:165px}}
+@media(max-width:420px){.model-name-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-model-shelf{padding:0 12px}.model-name-button img{height:135px}.model-name-copy{padding:10px;min-height:120px}.model-name-copy .model-title{font-size:14px}}
 
 </style>
 </head>
@@ -358,7 +363,7 @@ footer{border-color:#c9aa7022;color:#92998e}
  
  <section class="brand-model-shelf" id="brand-model-shelf">
   <div class="photo-gallery-head"><div class="kicker">THE EXPANDED TIME CRAFT CATALOG</div><h2>Explore 420+ watch references.</h2>
-  <p>Browse 30 model and collection names per brand. Select any reference to add it to your order request. These are model-selection references, not claims of live stock; exact reference, size, color, authenticity and availability are verified before an order is accepted.</p></div>
+  <p>Browse model and collection references by brand. Each card shows a real representative watch photograph, with the exact model photo confirmed on request. Prices are shown as “Price on request” rather than guessed; exact reference, size, color, authenticity and availability are verified before an order is accepted.</p></div>
   <div class="model-shelf-tools"><input id="modelShelfSearch" type="search" placeholder="Search all brands and watch models" aria-label="Search watch models"><select id="modelShelfBrand" aria-label="Filter by brand"><option value="all">ALL 14 BRANDS</option></select></div>
   <div id="brandModelSections"></div>
   <p class="photo-credit">For current product photography, exact references and live collections, use the official brand catalogs linked in each section. TIME CRAFT is independent and is not affiliated with or endorsed by the listed brands.</p>
@@ -1040,6 +1045,24 @@ const officialCatalogs={
  "Swatch":"https://www.swatch.com/en-us/watches/","Baltic":"https://baltic-watches.com/en/collections",
  "Farer":"https://farer.com/collections","Brew":"https://www.brew-watches.com/collections"
 };
+// Real representative product photographs, one per brand. Each is labelled as representative,
+// never passed off as the exact model shown in the card.
+const brandImages={
+ "Rolex":"https://media.rolex.com/image/upload/q_auto%3Abest/f_auto/c_limit%2Cw_1920/v1775074869/rolexcom/094398bf1f99/collection/hub/watches-2026-land-dweller-hub-portrait",
+ "Seiko":"https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2025/01/20/21/09/SPB495J1/SPB495J1.png?mh=1200&mw=1200",
+ "G-SHOCK":"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-2a2/assets/GA-2100-2A2.png.transform/main-visual-sp/image.png",
+ "Casio":"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/F/F9/F91/F-91W-1/us-assets/F-91W-1_Seq1.png.transform/main-visual-sp/image.png",
+ "Citizen":"https://citizenwatch.widen.net/content/thxpu5c2rt/webp",
+ "Timex":"https://timex.eu/cdn/shop/files/TW2W59300.png?v=1773829213",
+ "Tissot":"https://www.juwelier-michels.de/cdn/2000x2000/3/0/f/9/30f9edd8042cd4bbd292d4995d50b626632eda6a_T137.407.11.041.00_01_PROD_1037_Tissot_2000x2000_40mm.jpg",
+ "Bulova":"https://www.ernestjones.co.uk/productimages/processed/V-8638389_0_800.jpg?pristine=true",
+ "Orient":"https://www.horloge.nl/pictures/orient-ra-ac0m04y30b-bambino-17173595.jpg",
+ "Fossil":"https://www.fossil.com/on/demandware.static/-/Sites-fossil-master-catalog/default/dw8b5e0f6c/images/large/FS5384_main.jpg",
+ "Swatch":"https://www.uhrenschmuck24.ch/media/catalog/product/img/1/image/650x650/s/w/swatch-sistem51-sea-automatik-7610522766150-1.jpg",
+ "Baltic":"https://cdn.shopify.com/s/files/1/0012/9299/2583/files/Baltic_Aquascaphe_Mk1_Gilt_Face_1353x2000_FKM_Black.png?quality=75&v=1745846945&width=1920",
+ "Farer":"https://eur.farer.com/cdn/shop/files/Lander--SUEDE-tan_0ea960f0-dbe0-4a2b-a5c5-fdf949fe229c.png?v=1748506756",
+ "Brew":"https://www.brew-watches.com/cdn/shop/files/BREWMETRICFRONTRETRODIAL-SD.jpg?v=1700672505"
+};
 const shelfBrand=document.getElementById('modelShelfBrand'),shelfSearch=document.getElementById('modelShelfSearch'),shelfSections=document.getElementById('brandModelSections');
 Object.keys(modelOptions).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;shelfBrand.appendChild(o);});
 function renderBrandModelShelf(){
@@ -1053,7 +1076,16 @@ function renderBrandModelShelf(){
   const link=document.createElement('a');link.href=officialCatalogs[brand]||'#';link.target='_blank';link.rel='noopener';link.textContent='OFFICIAL CATALOG ↗';
   head.append(title,link);section.appendChild(head);
   const grid=document.createElement('div');grid.className='model-name-grid';
-  matches.forEach(model=>{const button=document.createElement('button');button.type='button';button.className='model-name-button';button.dataset.brand=brand;button.dataset.model=model;const label=document.createElement('span');label.textContent='ADD TO ORDER REQUEST';button.append(label,document.createTextNode(model));grid.appendChild(button);});
+  matches.forEach(model=>{
+   const button=document.createElement('button');button.type='button';button.className='model-name-button';button.dataset.brand=brand;button.dataset.model=model;
+   const photo=document.createElement('img');photo.src=brandImages[brand]||'';photo.alt=brand+' representative watch photograph';photo.loading='lazy';photo.onerror=()=>{photo.style.display='none';};
+   const copy=document.createElement('div');copy.className='model-name-copy';
+   const label=document.createElement('span');label.className='model-action';label.textContent='ADD TO ORDER REQUEST';
+   const title=document.createElement('strong');title.className='model-title';title.textContent=model;
+   const price=document.createElement('span');price.className='model-price';price.textContent='PRICE ON REQUEST';
+   const note=document.createElement('span');note.className='model-photo-note';note.textContent='Representative '+brand+' image · exact model photo to be confirmed';
+   copy.append(label,title,price,note);button.append(photo,copy);grid.appendChild(button);
+  });
   section.appendChild(grid);shelfSections.appendChild(section);
  });
 }
