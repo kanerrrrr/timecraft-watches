@@ -252,6 +252,13 @@ footer{border-color:#c9aa7022;color:#92998e}
 .order-watch-line img{width:54px;height:54px;object-fit:contain;background:#eeede7;padding:4px}.order-watch-line .cart-no-photo{width:54px;height:54px}
 @media(max-width:520px){.checkout-watch-grid{grid-template-columns:1fr}.checkout-watch-shelf{padding:13px}.checkout-watch{grid-template-columns:76px 1fr}.checkout-watch img{width:76px;height:80px}}
 
+/* Main catalogue manufacturer image tiles */
+.model-directory-card .model-photo-link{min-height:205px;padding:12px;gap:8px}
+.model-directory-card .directory-official-photo{display:block;width:100%;height:205px;object-fit:contain;background:#f2f1eb;padding:10px}
+.model-directory-card .directory-photo-credit{font-size:8px;letter-spacing:.14em;color:#d8c18e}
+.model-directory-card .directory-photo-pending{min-height:130px}
+@media(max-width:600px){.model-directory-card .directory-official-photo{height:165px}}
+
 /* EXPANDED BRAND DIRECTORY */
 .model-directory-card .model-photo-link{min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at center,#20291f,#0a0e0b);border-bottom:1px solid #303b31;text-align:center;padding:20px}
 .model-photo-link span{font-size:9px;letter-spacing:.2em;color:#d8c18e}
@@ -2919,6 +2926,36 @@ document.querySelectorAll('.model-directory-card').forEach(card=>{
  });
 });
 document.getElementById('detailAdd').addEventListener('click',()=>{if(!selectedDetail)return;orderCart.push(selectedDetail.brand+' '+selectedDetail.model);renderOrderCart();drawCart();document.getElementById('detailAdd').textContent='ADDED TO MY ORDER';});
+/* REAL PHOTOS FOR THE MAIN MODEL DIRECTORY — manufacturer-hosted Rolex images verified against Rolex product pages */
+const directoryOfficialPhotos={
+ "rolex|Day-Date 40":{src:"https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-cover-majesty-landscape/c_limit%2Cw_1920/v1/a677b2c664f6/catalogue/2026/upright-c/m228236-0012",alt:"Rolex Day-Date 40, platinum, ice-blue dial — official Rolex product photograph",source:"https://www.rolex.com/en-us/watches/day-date/m228236-0012"},
+ "rolex|Oyster Perpetual 28":{src:"https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-cover-majesty-landscape/c_limit%2Cw_1920/v1/a677b2c664f6/catalogue/2026/upright-c/m276200-0008",alt:"Rolex Oyster Perpetual 28, Oystersteel, lavender dial — official Rolex product photograph",source:"https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0008"}
+};
+document.querySelectorAll('.model-directory-card').forEach(card=>{
+ const brand=(card.dataset.brand||'').toLowerCase();
+ const model=card.querySelector('.photo-card-copy strong')?.textContent?.trim()||'';
+ const photo=directoryOfficialPhotos[brand+'|'+model];
+ const stage=card.querySelector('.model-photo-link');
+ if(!stage)return;
+ const oldLink=card.querySelector('.model-official-link');
+ if(photo){
+  const img=document.createElement('img');img.className='directory-official-photo';img.src=photo.src;img.alt=photo.alt;img.loading='lazy';img.decoding='async';
+  img.onerror=()=>{img.remove();stage.classList.add('directory-photo-pending');const note=stage.querySelector('span');if(note)note.textContent='OFFICIAL PHOTO COULD NOT LOAD';};
+  stage.replaceChildren(img);
+  const caption=document.createElement('span');caption.className='directory-photo-credit';caption.textContent='OFFICIAL ROLEX PRODUCT PHOTO';
+  stage.appendChild(caption);
+  stage.dataset.photoSource=photo.source;
+  if(oldLink)oldLink.remove();
+  const description=card.querySelector('.photo-card-copy>span');
+  if(description)description.textContent='Official Rolex product photograph shown. This is one current manufacturer configuration; confirm the exact dial, metal and reference before ordering.';
+ }else{
+  const label=stage.querySelector('span');if(label)label.textContent='MODEL PHOTO NOT YET VERIFIED';
+  const link=stage.querySelector('a');if(link)link.remove();
+  if(oldLink)oldLink.remove();
+  const description=card.querySelector('.photo-card-copy>span');
+  if(description)description.textContent='We are not displaying a substitute or unrelated watch image. The exact manufacturer photo for this model is still being verified.';
+ }
+});
 function renderBrandModelShelf(){
  const query=(shelfSearch.value||'').trim().toLowerCase(),filter=shelfBrand.value;shelfSections.innerHTML='';
  Object.entries(modelOptions).forEach(([brand,models])=>{
