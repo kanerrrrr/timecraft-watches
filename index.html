@@ -329,11 +329,11 @@ footer{border-color:#c9aa7022;color:#92998e}
   <button class="catalog-tab" type="button" data-filter="tissot" role="tab" aria-selected="false">TISSOT</button>
   <button class="catalog-tab" type="button" data-filter="orient" role="tab" aria-selected="false">ORIENT</button>
   <button class="catalog-tab" type="button" data-filter="bulova" role="tab" aria-selected="false">BULOVA</button>
-  <button class="catalog-tab" type="button" data-filter="hamilton" role="tab" aria-selected="false">HAMILTON</button>
+  <button class="catalog-tab" type="button" data-filter="fossil" role="tab" aria-selected="false">FOSSIL</button>
   <button class="catalog-tab" type="button" data-filter="swatch" role="tab" aria-selected="false">SWATCH</button>
-  <button class="catalog-tab" type="button" data-filter="nomos" role="tab" aria-selected="false">NOMOS GLASHÜTTE</button>
-  <button class="catalog-tab" type="button" data-filter="oris" role="tab" aria-selected="false">ORIS</button>
-  <button class="catalog-tab" type="button" data-filter="christopher-ward" role="tab" aria-selected="false">CHRISTOPHER WARD</button>
+  <button class="catalog-tab" type="button" data-filter="baltic" role="tab" aria-selected="false">BALTIC</button>
+  <button class="catalog-tab" type="button" data-filter="farer" role="tab" aria-selected="false">FARER</button>
+  <button class="catalog-tab" type="button" data-filter="brew" role="tab" aria-selected="false">BREW</button>
  </div>
  <div class="photo-grid" id="catalogGrid"><article class="photo-card catalog-card" data-brand="rolex"><img src="https://media.rolex.com/image/upload/q_auto%3Abest/f_auto/c_limit%2Cw_1920/v1775074869/rolexcom/094398bf1f99/collection/hub/watches-2026-land-dweller-hub-portrait" alt="Official Rolex Land-Dweller collection photograph" loading="lazy"><div class="photo-card-copy"><small>ROLEX · COLLECTION</small><strong>Land-Dweller</strong><span>Reference image from the official Rolex collection. Ask TIME CRAFT about a specific reference.</span><button class="primary add-to-order" type="button" data-product="Rolex Land-Dweller — exact reference to be confirmed">ADD TO ORDER REQUEST</button></div></article>
 <article class="photo-card catalog-card" data-brand="rolex"><img src="https://media.rolex.com/image/upload/q_auto%3Abest/f_auto/c_limit%2Cw_1920/v1775074858/rolexcom/094398bf1f99/collection/hub/watches-2026-day-date-hub-portrait" alt="Official Rolex Day-Date collection photograph" loading="lazy"><div class="photo-card-copy"><small>ROLEX · COLLECTION</small><strong>Day-Date</strong><span>Reference image from the official Rolex collection. Ask TIME CRAFT about a specific reference.</span><button class="primary add-to-order" type="button" data-product="Rolex Day-Date — exact reference to be confirmed">ADD TO ORDER REQUEST</button></div></article>
@@ -527,11 +527,26 @@ document.getElementById('shareBtn').addEventListener('click',async()=>{
 });
 
 
-/* BRAND COLLECTION FILTERS */
+/* BRAND COLLECTION FILTERS — keep the brand tabs connected to the full model shelf */
+const brandFilterNames={
+ rolex:'Rolex',seiko:'Seiko',gshock:'G-SHOCK',casio:'Casio',citizen:'Citizen',
+ timex:'Timex',tissot:'Tissot',orient:'Orient',bulova:'Bulova',fossil:'Fossil',
+ swatch:'Swatch',baltic:'Baltic',farer:'Farer',brew:'Brew'
+};
 document.querySelectorAll('.catalog-tab').forEach(tab=>tab.addEventListener('click',()=>{
  const filter=tab.dataset.filter;
- document.querySelectorAll('.catalog-tab').forEach(x=>{x.classList.toggle('active',x===tab);x.setAttribute('aria-selected',x===tab?'true':'false');});
- document.querySelectorAll('.catalog-card').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.brand!==filter;});
+ document.querySelectorAll('.catalog-tab').forEach(x=>{
+  const selected=x===tab;x.classList.toggle('active',selected);
+  x.setAttribute('aria-selected',selected?'true':'false');
+ });
+ document.querySelectorAll('.catalog-card').forEach(card=>{
+  card.hidden=filter!=='all'&&card.dataset.brand!==filter;
+ });
+ if(typeof shelfBrand!=='undefined'&&typeof renderBrandModelShelf==='function'){
+  shelfBrand.value=filter==='all'?'all':(brandFilterNames[filter]||'all');
+  renderBrandModelShelf();
+  document.getElementById('brand-model-shelf').scrollIntoView({behavior:'smooth',block:'start'});
+ }
 }));
 
 
@@ -1095,7 +1110,10 @@ async function sendEnquiry(subject,body,name,email,button,status){
  try{
   const response=await fetch('https://formsubmit.co/ajax/'+contactEmail,{
    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({name,email,_subject:subject,message:body,_captcha:'false'})
+   body:JSON.stringify({
+    name,email,_subject:subject,message:body,_captcha:'false',
+    _autoresponse:'Thank you for contacting TIME CRAFT about a watch. To discuss a specific model, reference, size or color, please text 612-322-8745. We will verify availability and details before quoting a price or confirming an order. We do not provide unverified prices or stock information.'
+   })
   });
   const result=await response.json();
   if(!response.ok||result.success===false)throw new Error('Submission failed');
