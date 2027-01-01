@@ -370,6 +370,33 @@ footer{border-color:#c9aa7022;color:#92998e}
  .model-name-button>img,.model-name-button .model-photo-fallback{height:150px}
 }
 
+
+/* In-site, model-specific product detail pages */
+.watch-product-detail{max-width:1160px;margin:40px auto 70px;padding:26px 22px;border:1px solid #8c754d55;background:linear-gradient(145deg,#121a14,#080c09);scroll-margin-top:110px}
+.watch-product-detail[hidden]{display:none}
+.detail-back{background:transparent;color:#d8c18e;border:1px solid #8c754d;padding:12px 16px;letter-spacing:.14em;font-size:10px;cursor:pointer;margin-bottom:25px}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:34px;align-items:start}
+.detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detail-gallery figure{margin:0;background:#0b100c;border:1px solid #364238;min-width:0}
+.detail-gallery figure:first-child{grid-column:1/-1}
+.detail-gallery img{display:block;width:100%;height:300px;object-fit:contain;background:#0a0f0b}
+.detail-gallery figure:first-child img{height:430px}
+.detail-gallery figcaption{padding:10px 12px;color:#cbb47e;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.detail-copy h2{font:500 clamp(32px,5vw,48px) 'Playfair Display',Georgia,serif;color:#f0dfb8;margin:12px 0}
+.detail-price{font-size:16px;color:#d4b77b;margin:18px 0}
+.detail-copy p{color:#c0c7bd;line-height:1.85;font-size:14px}
+.detail-copy dl{display:grid;grid-template-columns:1fr 1.3fr;gap:0;margin:22px 0}
+.detail-copy dt,.detail-copy dd{margin:0;padding:10px 0;border-bottom:1px solid #354138;font-size:11px}
+.detail-copy dt{color:#bfa876}.detail-copy dd{color:#e9e6dc}
+.detail-disclosure{font-size:10px!important;color:#9ba497!important}
+.detail-add{width:100%;padding:16px;background:linear-gradient(110deg,#f0dfb8,#ad8950);border:0;color:#11150f;font-weight:800;letter-spacing:.13em;cursor:pointer}
+.detail-pending,.detail-image-unavailable{min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;border:1px solid #3d493d;color:#bca575;background:#101710;font-size:10px;letter-spacing:.12em;line-height:1.8}
+.model-card-image{height:235px;width:100%;display:flex;align-items:center;justify-content:center;background:#0a0f0b;overflow:hidden;color:#a99569;text-align:center;padding:12px;font-size:9px;letter-spacing:.12em;line-height:1.7}
+.model-card-image img{width:100%;height:100%;object-fit:contain}
+.model-card-image-pending{background:linear-gradient(145deg,#151d16,#090e0a);border-bottom:1px solid #344035}
+@media(max-width:720px){.detail-layout{grid-template-columns:1fr}.detail-gallery figure:first-child img{height:320px}.detail-gallery img{height:210px}.model-card-image{height:185px}}
+@media(max-width:460px){.watch-product-detail{padding:17px 13px;margin:25px 10px}.detail-gallery{gap:8px}.detail-gallery figure:first-child img{height:270px}.detail-gallery img{height:165px}.model-card-image{height:150px}}
+
 </style>
 </head>
 <body>
@@ -452,7 +479,14 @@ footer{border-color:#c9aa7022;color:#92998e}
   <p>Browse model and collection references by brand. Each card shows a real representative watch photograph, with the exact model photo confirmed on request. Each card uses a real representative brand photograph, not a fabricated model-specific image. Where an exact model price is not published here, the card shows a brand retail guide. All prices are negotiable and the exact reference, size, color, authenticity and availability are verified before an order is accepted.</p></div>
   <div class="model-shelf-tools"><input id="modelShelfSearch" type="search" placeholder="Search all brands and watch models" aria-label="Search watch models"><select id="modelShelfBrand" aria-label="Filter by brand"><option value="all">ALL 14 BRANDS</option></select></div>
   <div id="brandModelSections"></div>
-  <p class="photo-credit">For current product photography, exact references and live collections, use the official brand catalogs linked in each section. TIME CRAFT is independent and is not affiliated with or endorsed by the listed brands.</p>
+  <p class="photo-credit">Product detail pages open inside TIME CRAFT. Official product images and specifications are shown only where an exact manufacturer reference has been verified.</p>
+ </section>
+ <section id="watchProductDetail" class="watch-product-detail" hidden aria-live="polite">
+  <button type="button" class="detail-back" id="detailBack">← BACK TO WATCHES</button>
+  <div class="detail-layout">
+   <div class="detail-gallery" id="detailGallery"></div>
+   <div class="detail-copy"><div class="kicker" id="detailBrand">TIME CRAFT WATCH DETAIL</div><h2 id="detailTitle"></h2><div class="detail-price" id="detailPrice"></div><p id="detailDescription"></p><dl id="detailSpecs"></dl><p class="detail-disclosure">Price is negotiable. Exact reference, condition, authenticity, availability and final price are confirmed before an order is accepted.</p><button type="button" class="detail-add" id="detailAdd">ADD TO MY ORDER</button></div>
+  </div>
  </section>
 
  <div class="collection-index">
@@ -1169,8 +1203,49 @@ document.querySelectorAll('.model-directory-card').forEach(card=>{
  const description=card.querySelector('.photo-card-copy>span');
  if(description)description.textContent='Representative '+brand+' photograph. Confirm the exact reference, colorway and model photography before ordering.';
 });
+
+const verifiedWatchDetails={
+ "Casio|F-91W-1":{
+  title:"F-91W-1",price:"$29.95 · Price is negotiable",
+  description:"A classic lightweight digital watch with a slim resin case, digital time display, stopwatch, daily alarm, hourly time signal, LED light and auto-calendar. Casio lists a 38.2 × 35.2 × 8.5 mm case, 21 g weight and approximately seven-year battery life.",
+  specs:[["Case","38.2 × 35.2 × 8.5 mm"],["Weight","21 g"],["Case / band","Resin"],["Water resistance","Water resistant"],["Battery","Approx. 7 years (CR2016)"],["Functions","1/100-second stopwatch, alarm, LED light, auto-calendar"]],
+  images:[
+   ["Front view","https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/F/F9/F91/F-91W-1/us-assets/F-91W-1_Seq1.png.transform/main-visual-sp/image.png"],
+   ["Official product detail","https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/F/F9/F91/F-91W-1/assets/F-91W-1_kv.jpg.transform/main-visual-pc/image.jpg"],
+   ["On-wrist view","https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/F/F9/F91/F-91W-1/assets/F-91W-1_wrist.jpg.transform/main-visual-pc/image.jpg"]
+  ]
+ },
+ "G-SHOCK|GA-2100":{
+  title:"GA-2100-1A",price:"$110.00 · Price is negotiable",
+  description:"The GA-2100-1A combines an octagonal bezel with an analog-digital display and Carbon Core Guard construction. The slim case measures 11.8 mm thick and offers 200 m water resistance, with a double LED light for visibility.",
+  specs:[["Series","2100 Series"],["Case thickness","11.8 mm"],["Construction","Carbon Core Guard"],["Water resistance","200 m / 20 bar"],["Display","Analog-digital"],["Band","Resin"]],
+  images:[
+   ["Front view","https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/GA-2100-1A/assets/GA-2100-1A_Seq1.png.transform/main-visual-sp/image.png"],
+   ["On-wrist view","https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/GA-2100-1A/assets/GA-2100-1A_model01.jpg.transform/main-visual-pc/image.jpg"],
+   ["Alternate official view","https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/GA-2100-1A/assets/GA-2100-1A_Seq2.jpg.transform/main-visual-pc/image.jpg"]
+  ]
+ }
+};
 const shelfBrand=document.getElementById('modelShelfBrand'),shelfSearch=document.getElementById('modelShelfSearch'),shelfSections=document.getElementById('brandModelSections');
 Object.keys(modelOptions).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;shelfBrand.appendChild(o);});
+const detailSection=document.getElementById('watchProductDetail');
+let selectedDetail=null;
+function showWatchDetail(brand,model){
+ const data=verifiedWatchDetails[brand+'|'+model]||null;
+ selectedDetail={brand,model};
+ document.getElementById('detailBrand').textContent=brand.toUpperCase()+' · OFFICIAL MODEL DETAIL';
+ document.getElementById('detailTitle').textContent=data?data.title:model;
+ document.getElementById('detailPrice').textContent=data?data.price:'PRICE NOT VERIFIED · CONTACT TIME CRAFT';
+ document.getElementById('detailDescription').textContent=data?data.description:'The exact manufacturer product page, model-specific description, current price and official photo set have not yet been verified for this reference. TIME CRAFT will not substitute another watch photo or invent specifications. This reference can still be added to your enquiry.';
+ const specs=document.getElementById('detailSpecs');specs.innerHTML='';
+ if(data)data.specs.forEach(([k,v])=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;specs.append(dt,dd);});
+ const gallery=document.getElementById('detailGallery');gallery.innerHTML='';
+ if(data)data.images.forEach(([caption,src])=>{const figure=document.createElement('figure');const img=document.createElement('img');img.src=src;img.alt=data.title+' — '+caption+' — official manufacturer image';img.loading='lazy';img.onerror=()=>{figure.classList.add('detail-image-unavailable');img.remove();const msg=document.createElement('span');msg.textContent='Official '+caption.toLowerCase()+' image unavailable';figure.appendChild(msg);};const cap=document.createElement('figcaption');cap.textContent=caption;figure.append(img,cap);gallery.appendChild(figure);});
+ else {const msg=document.createElement('div');msg.className='detail-pending';msg.textContent='MODEL-SPECIFIC OFFICIAL PHOTOS ARE BEING VERIFIED — NO SUBSTITUTE IMAGES SHOWN';gallery.appendChild(msg);}
+ detailSection.hidden=false;detailSection.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('detailBack').addEventListener('click',()=>{detailSection.hidden=true;document.getElementById('brand-model-shelf').scrollIntoView({behavior:'smooth',block:'start'});});
+document.getElementById('detailAdd').addEventListener('click',()=>{if(!selectedDetail)return;orderCart.push(selectedDetail.brand+' '+selectedDetail.model);renderOrderCart();drawCart();document.getElementById('detailAdd').textContent='ADDED TO MY ORDER';});
 function renderBrandModelShelf(){
  const query=(shelfSearch.value||'').trim().toLowerCase(),filter=shelfBrand.value;shelfSections.innerHTML='';
  Object.entries(modelOptions).forEach(([brand,models])=>{
@@ -1179,50 +1254,22 @@ function renderBrandModelShelf(){
   const section=document.createElement('section');section.className='model-brand-section';
   const head=document.createElement('div');head.className='model-brand-head';
   const title=document.createElement('h3');title.textContent=brand+' · '+matches.length+' REFERENCES';
-  const link=document.createElement('a');link.href=officialCatalogs[brand]||'#';link.target='_blank';link.rel='noopener';link.textContent='OFFICIAL CATALOG ↗';
-  head.append(title,link);section.appendChild(head);
+  head.append(title);section.appendChild(head);
   const grid=document.createElement('div');grid.className='model-name-grid';
   matches.forEach(model=>{
    const button=document.createElement('button');button.type='button';button.className='model-name-button';button.dataset.brand=brand;button.dataset.model=model;
-   const photo=document.createElement('img');photo.src=brandImages[brand]||'';photo.alt=brand+' representative watch photograph';photo.loading='lazy';photo.onerror=()=>{const fallback=document.createElement('div');fallback.className='model-photo-fallback';fallback.textContent=brand+' · AUTHENTIC PHOTO ON REQUEST';photo.replaceWith(fallback);};
+   const data=verifiedWatchDetails[brand+'|'+model];
+   const photoWrap=document.createElement('div');photoWrap.className='model-card-image';
+   if(data){const photo=document.createElement('img');photo.src=data.images[0][1];photo.alt=data.title+' official front product image';photo.loading='lazy';photo.onerror=()=>{photoWrap.textContent='OFFICIAL PRODUCT PHOTO UNAVAILABLE';};photoWrap.appendChild(photo);}
+   else {photoWrap.textContent='EXACT MODEL PHOTO NOT YET VERIFIED';photoWrap.classList.add('model-card-image-pending');}
    const copy=document.createElement('div');copy.className='model-name-copy';
-   const label=document.createElement('span');label.className='model-action';label.textContent='ADD TO ORDER REQUEST';
+   const label=document.createElement('span');label.className='model-action';label.textContent='VIEW WATCH DETAILS';
    const title=document.createElement('strong');title.className='model-title';title.textContent=model;
-   const exactPrices={
-    'Casio|F-91W-1':'$29.95',
-    'G-SHOCK|GA-2100':'$110',
-    'Rolex|Submariner':'From $10,050',
-    'Rolex|Submariner Date':'From $11,350',
-    'Rolex|Oyster Perpetual 28':'From $6,600',
-    'Rolex|Oyster Perpetual 31':'From $6,850',
-    'Rolex|Oyster Perpetual 36':'From $7,400',
-    'Rolex|Oyster Perpetual 41':'From $7,700',
-    'Brew|Brew Metric Retro':'$475',
-    'Farer|Farer Lander IV':'$1,575'
-   };
-   const priceGuides={
-    'Rolex':'$6,600–$50,900',
-    'Seiko':'$250–$2,950',
-    'G-SHOCK':'$30–$880',
-    'Casio':'$30–$880',
-    'Citizen':'$295–$1,525',
-    'Timex':'$73–$299',
-    'Tissot':'$350–$2,150',
-    'Bulova':'$350–$950',
-    'Orient':'$275–$605',
-    'Fossil':'$120–$295',
-    'Swatch':'$95–$445',
-    'Baltic':'$409–$707',
-    'Farer':'$1,575–$1,895',
-    'Brew':'$375–$495'
-   };
-   const exactKey=brand+'|'+model;
-   const price=document.createElement('span');price.className='model-price';
-   price.textContent=(exactPrices[exactKey]||('Brand retail guide: '+(priceGuides[brand]||'See official catalog')))+' · Price is negotiable';
-   const note=document.createElement('span');note.className='model-photo-note';
-   note.textContent=exactPrices[exactKey]?'Published price for this reference · verify exact variant and availability':'Brand-wide retail guide, not an exact model quote · exact reference and variant affect price';
-   const priceLink=document.createElement('a');priceLink.className='model-price-link';priceLink.href=officialCatalogs[brand]||'#';priceLink.target='_blank';priceLink.rel='noopener';priceLink.textContent='CHECK BRAND CATALOG / CURRENT PRICE ↗';
-   copy.append(label,title,price,note,priceLink);button.append(photo,copy);grid.appendChild(button);
+   const price=document.createElement('span');price.className='model-price';price.textContent=data?data.price:'PRICE TO BE CONFIRMED';
+   const note=document.createElement('span');note.className='model-photo-note';note.textContent=data?'Official model images and specifications verified':'Exact photos, description and model price not yet verified';
+   copy.append(label,title,price,note);button.append(photoWrap,copy);
+   button.addEventListener('click',()=>showWatchDetail(brand,model));
+   grid.appendChild(button);
   });
   section.appendChild(grid);shelfSections.appendChild(section);
  });
