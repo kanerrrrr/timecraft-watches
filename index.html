@@ -346,6 +346,30 @@ footer{border-color:#c9aa7022;color:#92998e}
  .catalog-tab{padding:10px 12px}
 }
 
+
+/* EDGE-TO-EDGE WATCH PHOTOGRAPHY — remove the pale image mats */
+.photo-card>img,.directory-model-photo,.model-name-button>img{
+ display:block;width:100%;height:285px;max-width:none;object-fit:cover;
+ object-position:center center;padding:0!important;margin:0;
+ border:0;background:transparent!important;border-radius:0;
+}
+.photo-card .directory-model-photo{height:285px;object-fit:cover}
+.model-photo-link{display:none!important}
+.photo-card{overflow:hidden}
+.photo-card-copy{background:linear-gradient(180deg,#111811 0%,#0b100c 100%)}
+.model-name-button{overflow:hidden}
+.model-name-button>img{height:245px;object-fit:cover}
+.model-name-button .model-photo-fallback{height:245px}
+.checkout-watch>img{width:100%;height:210px;object-fit:cover;padding:0;background:transparent}
+@media(max-width:760px){
+ .photo-card>img,.directory-model-photo{height:230px}
+ .model-name-button>img,.model-name-button .model-photo-fallback{height:190px}
+}
+@media(max-width:480px){
+ .photo-card>img,.directory-model-photo{height:190px}
+ .model-name-button>img,.model-name-button .model-photo-fallback{height:150px}
+}
+
 </style>
 </head>
 <body>
@@ -1125,7 +1149,26 @@ const brandImages={
  "Baltic":"https://cdn.shopify.com/s/files/1/0012/9299/2583/files/Baltic_Aquascaphe_Mk1_Gilt_Face_1353x2000_FKM_Black.png?quality=75&v=1745846945&width=1920",
  "Farer":"https://eur.farer.com/cdn/shop/files/Lander--SUEDE-tan_0ea960f0-dbe0-4a2b-a5c5-fdf949fe229c.png?v=1748506756",
  "Brew":"https://www.brew-watches.com/cdn/shop/files/BREWMETRICFRONTRETRODIAL-SD.jpg?v=1700672505"
+
 };
+// Give the legacy model directory the same real brand photography as the
+// newer catalogue. These are explicitly representative, not exact variants.
+const brandKey=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+document.querySelectorAll('.model-directory-card').forEach(card=>{
+ const slug=brandKey(card.dataset.brand);
+ const brand=Object.keys(brandImages).find(name=>brandKey(name)===slug);
+ const photoSlot=card.querySelector('.model-photo-link');
+ if(!brand||!photoSlot)return;
+ const image=document.createElement('img');
+ image.className='directory-model-photo';
+ image.src=brandImages[brand];
+ image.alt=brand+' representative watch photograph; exact model may differ';
+ image.loading='lazy';
+ image.onerror=()=>{image.alt=brand+' photo unavailable; see official catalogue';image.classList.add('photo-unavailable');};
+ photoSlot.replaceWith(image);
+ const description=card.querySelector('.photo-card-copy>span');
+ if(description)description.textContent='Representative '+brand+' photograph. Confirm the exact reference, colorway and model photography before ordering.';
+});
 const shelfBrand=document.getElementById('modelShelfBrand'),shelfSearch=document.getElementById('modelShelfSearch'),shelfSections=document.getElementById('brandModelSections');
 Object.keys(modelOptions).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;shelfBrand.appendChild(o);});
 function renderBrandModelShelf(){
