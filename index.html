@@ -236,6 +236,21 @@ footer{border-color:#c9aa7022;color:#92998e}
  .below .form-panel{padding:16px}
 }
 
+
+.checkout-watch-shelf{margin:0 0 24px;padding:20px;border:1px solid #55472f;background:linear-gradient(145deg,#151c16,#0b100c)}
+.checkout-watch-shelf h3{font:500 25px 'Playfair Display',Georgia,serif;margin:8px 0;color:var(--gold2)}
+.checkout-watch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.checkout-watch{display:grid;grid-template-columns:86px 1fr;gap:11px;align-items:center;padding:9px;border:1px solid #343f34;background:#0b100c;min-width:0}
+.checkout-watch img{width:86px;height:90px;object-fit:contain;background:#efeee8;padding:5px}
+.checkout-watch b,.checkout-watch small{display:block}
+.checkout-watch b{font-size:10px;letter-spacing:.05em;color:#f0dfb8}
+.checkout-watch small{font-size:9px;color:#9da69b;margin:5px 0 8px}
+.checkout-watch button{padding:9px 6px;min-height:34px;width:100%;font-size:8px}
+.cart-line{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:10px}
+.cart-line img{width:58px;height:58px;object-fit:contain;background:#eeede7;padding:4px}
+.order-watch-line{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #29302d}
+.order-watch-line img{width:54px;height:54px;object-fit:contain;background:#eeede7;padding:4px}
+@media(max-width:520px){.checkout-watch-grid{grid-template-columns:1fr}.checkout-watch-shelf{padding:13px}.checkout-watch{grid-template-columns:76px 1fr}.checkout-watch img{width:76px;height:80px}}
 </style>
 </head>
 <body>
@@ -466,16 +481,28 @@ const cartDrawer=document.getElementById('cartDrawer');
 function showCart(open){cartDrawer.hidden=!open;cartToggle.setAttribute('aria-expanded',String(open));}
 cartToggle.addEventListener('click',()=>showCart(cartDrawer.hidden));
 document.getElementById('cartClose').addEventListener('click',()=>showCart(false));
+function escapeCartText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cartImageFor(item){
+ const s=String(item).toLowerCase();
+ if(s.includes('f-91w')||s.includes('f91w'))return 'https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/F/F9/F91/F-91W-1/us-assets/F-91W-1_Seq1.png.transform/main-visual-sp/image.png';
+ if(s.includes('a158'))return 'https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/A/A1/A15/A158WA-1/assets/A158WA-1.png.transform/main-visual-sp/image.png';
+ if(s.includes('ae-1200')||s.includes('ae1200'))return 'https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/A/AE/AE1/AE-1200WH-1AV/us-assets/AE-1200WH-1AV_Seq1.png.transform/main-visual-sp/image.png';
+ if(s.includes('dw-5600')||s.includes('dw5600')||s.includes('5600'))return 'https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/D/DW/DW5/dw-5600ue-1/assets/DW-5600UE-1.png.transform/main-visual-sp/image.png';
+ if(s.includes('g-shock')||s.includes('gshock')||s.includes('2100'))return 'https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/G/GA/GA2/ga-2100-2a2/assets/GA-2100-2A2.png.transform/main-visual-sp/image.png';
+ return 'https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepiece/product/watch/F/F9/F91/F-91W-1/us-assets/F-91W-1_Seq1.png.transform/main-visual-sp/image.png';
+}
 function drawCart(){
  document.getElementById('cartCount').textContent=String(orderCart.length);
  const box=document.getElementById('cartDrawerItems');
  if(!orderCart.length){box.textContent='Your cart is empty.';return;}
- box.innerHTML=orderCart.map((item,i)=>'<div class="cart-line"><span>'+String(item).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span><button type="button" data-cart-remove="'+i+'">REMOVE</button></div>').join('');
+ box.innerHTML=orderCart.map((item,i)=>'<div class="cart-line"><img src="'+cartImageFor(item)+'" alt="" loading="lazy"><span>'+escapeCartText(item)+'</span><button type="button" data-cart-remove="'+i+'">REMOVE</button></div>').join('');
  box.querySelectorAll('[data-cart-remove]').forEach(b=>b.addEventListener('click',()=>{orderCart.splice(Number(b.dataset.cartRemove),1);renderOrderCart();}));
 }
 const oldRenderOrderCart=renderOrderCart;
 renderOrderCart=function(){oldRenderOrderCart();drawCart();};
-document.getElementById('cartCheckout').addEventListener('click',()=>{showCart(false);document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});});
+document.querySelectorAll('.quick-add-watch').forEach(button=>button.addEventListener('click',()=>{
+ orderCart.push(button.dataset.product);renderOrderCart();drawCart();button.textContent='ADDED';setTimeout(()=>button.textContent='ADD TO CART',1100);
+}));\ndocument.getElementById('cartCheckout').addEventListener('click',()=>{showCart(false);document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});});
 document.querySelectorAll('.add-to-order').forEach(b=>{b.textContent='ADD TO CART';});
 const modelOptions={
  'Rolex':['Air-King','Cosmograph Daytona','Datejust','Lady-Datejust','Day-Date','Deepsea','Explorer','Explorer II','GMT-Master II','Land-Dweller','Oyster Perpetual','Sea-Dweller','Sky-Dweller','Submariner','Yacht-Master','Yacht-Master II','1908','Padellone'],
@@ -498,7 +525,7 @@ const orderCart=[];
 function renderOrderCart(){
  const target=document.getElementById('orderItems');
  if(!orderCart.length){target.textContent='No watches added yet.';return;}
- target.innerHTML=orderCart.map((item,i)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #29302d"><span>'+item+'</span><button type="button" class="soft remove-order" data-index="'+i+'">REMOVE</button></div>').join('');
+ target.innerHTML=orderCart.map((item,i)=>'<div class="order-watch-line"><img src="'+cartImageFor(item)+'" alt="" loading="lazy"><span>'+escapeCartText(item)+'</span><button type="button" class="soft remove-order" data-index="'+i+'">REMOVE</button></div>').join('');
  target.querySelectorAll('.remove-order').forEach(btn=>btn.addEventListener('click',()=>{orderCart.splice(Number(btn.dataset.index),1);renderOrderCart();}));
 }
 document.querySelectorAll('.add-to-order').forEach(btn=>btn.addEventListener('click',()=>{
