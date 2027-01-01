@@ -384,7 +384,11 @@ footer{border-color:#c9aa7022;color:#92998e}
  border:0;background:transparent!important;border-radius:0;
 }
 .photo-card .directory-model-photo{height:285px;object-fit:cover}
-.model-photo-link{display:none!important}
+.model-photo-link{display:flex!important;min-height:285px;position:relative;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#101611;overflow:hidden}
+.model-photo-link img{display:block;width:100%;height:285px;object-fit:contain;object-position:center;background:#101611;padding:14px;box-sizing:border-box}
+.directory-photo-credit{position:absolute;left:10px;bottom:10px;padding:6px 9px;background:#101611dd;color:#e3c98f;font:600 9px Arial,sans-serif;letter-spacing:.14em}
+.model-photo-link.directory-photo-pending{color:#c9aa70}
+@media(max-width:600px){.model-photo-link{min-height:220px}.model-photo-link img{height:220px}}
 .photo-card{overflow:hidden}
 .photo-card-copy{background:linear-gradient(180deg,#111811 0%,#0b100c 100%)}
 .model-name-button{overflow:hidden}
@@ -2930,7 +2934,8 @@ document.getElementById('detailAdd').addEventListener('click',()=>{if(!selectedD
 const directoryOfficialPhotos={
  "rolex|Day-Date 40":{src:"https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-cover-majesty-landscape/c_limit%2Cw_1920/v1/a677b2c664f6/catalogue/2026/upright-c/m228236-0012",alt:"Rolex Day-Date 40, platinum, ice-blue dial — official Rolex product photograph",source:"https://www.rolex.com/en-us/watches/day-date/m228236-0012"},
  "rolex|Datejust 31":{src:"https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-cover-majesty-landscape/c_limit%2Cw_1920/v1/a677b2c664f6/catalogue/2026/upright-c/m278240-0010",alt:"Rolex Datejust 31, Oystersteel, dark grey dial — official Rolex product photograph",source:"https://www.rolex.com/en-us/watches/datejust/m278240-0010"},
- "rolex|Oyster Perpetual 28":{src:"https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-cover-majesty-landscape/c_limit%2Cw_1920/v1/a677b2c664f6/catalogue/2026/upright-c/m276200-0008",alt:"Rolex Oyster Perpetual 28, Oystersteel, lavender dial — official Rolex product photograph",source:"https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0008"}
+ "rolex|Oyster Perpetual 28":{src:"https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-cover-majesty-landscape/c_limit%2Cw_1920/v1/a677b2c664f6/catalogue/2026/upright-c/m276200-0008",alt:"Rolex Oyster Perpetual 28, Oystersteel, lavender dial — official Rolex product photograph",source:"https://www.rolex.com/en-us/watches/oyster-perpetual/m276200-0008"},
+ "rolex|Oyster Perpetual 31":{src:"https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-cover-majesty-landscape/c_limit%2Cw_1920/v1/a677b2c664f6/catalogue/2026/upright-c/m277200-0014",alt:"Rolex Oyster Perpetual 31, Oystersteel, lavender dial — official Rolex product photograph",source:"https://www.rolex.com/en-us/watches/oyster-perpetual/m277200-0014"}
 };
 document.querySelectorAll('.model-directory-card').forEach(card=>{
  const brand=(card.dataset.brand||'').toLowerCase();
