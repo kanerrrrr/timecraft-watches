@@ -354,8 +354,8 @@ document.getElementById('sendOrder').addEventListener('click',async()=>{
  const status=document.getElementById('orderStatus');
  const button=document.getElementById('sendOrder');
  if(!orderCart.length){status.textContent='Add at least one watch to your order request.';return;}
- if(!name||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){status.textContent='Enter your name and a valid email address.';return;}
- const body=['TIME CRAFT ORDER REQUEST','Name: '+name,'Email: '+email,'Phone: '+phone,'','WATCHES REQUESTED:',...orderCart.map((x,i)=>(i+1)+'. '+x),'','NOTES:',notes,'','Customer understands this is an enquiry, not a confirmed purchase. Confirm item, authenticity, condition, availability, price, shipping and payment before accepting an order.'].join('\\n');
+ if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Enter your name and a valid email address.';return;}
+ const body=['TIME CRAFT ORDER REQUEST','Name: '+name,'Email: '+email,'Phone: '+phone,'','WATCHES REQUESTED:',...orderCart.map((x,i)=>(i+1)+'. '+x),'','NOTES:',notes,'','Customer understands this is an enquiry, not a confirmed purchase. Confirm item, authenticity, condition, availability, price, shipping and payment before accepting an order.'].join('\n');
  await sendEnquiry('TIME CRAFT order request — '+name,body,name,email,button,status);
 });
 /* CUSTOMER EMAIL ENQUIRIES */
