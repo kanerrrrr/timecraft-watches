@@ -474,6 +474,65 @@ footer{border-color:#c9aa7022;color:#92998e}
   .detail-gallery figure img{height:225px !important;padding:2px !important}
 }
 
+
+/* TIME CRAFT — premium catalogue finish + restore actual watch photography */
+:root{--gold:#d8bc83;--gold2:#f4e5c2;--line:#4b493b}
+body{background:radial-gradient(ellipse at 50% -12%,#29352c 0%,#101611 35%,#070908 76%);color:#f4f0e6}
+.top{min-height:88px;padding:18px clamp(16px,4vw,64px);background:rgba(7,10,8,.96);border-bottom:1px solid #c9aa7045}
+.brand{font-size:clamp(20px,2vw,27px);letter-spacing:.28em}
+.header-search{max-width:420px}
+.header-search input{min-height:46px;border-color:#756342;background:#111812}
+.header-search button{min-height:46px;padding:0 20px}
+.hero{min-height:620px;background:radial-gradient(ellipse at 50% 72%,#354536 0%,#172219 34%,#080b09 76%);border-bottom:1px solid #c9aa7033}
+.hero h1{font-size:clamp(64px,10vw,126px);letter-spacing:-.06em}
+.hero p{font-size:15px;max-width:620px}
+.hero-proof{letter-spacing:.19em}
+.editorial,.photo-gallery,.brand-model-shelf{max-width:1320px}
+.editorial-head h2,.photo-gallery-head h2{font-size:clamp(36px,5vw,56px)}
+.collection-card{min-height:270px;border-color:#6b5b3b;background:linear-gradient(145deg,#202a21,#0a100c);padding:28px}
+.collection-card strong{font-size:30px}
+.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.photo-card,.model-name-button{border:1px solid #66583c!important;background:linear-gradient(160deg,#1a211b,#0b100c)!important;box-shadow:0 14px 36px #0006}
+.photo-card:hover,.model-name-button:hover{border-color:#e2c68e!important;transform:translateY(-5px)}
+.photo-card img,.model-name-button img,.checkout-watch img,.detail-gallery figure img,.cart-line img,.order-watch-line img{
+ mix-blend-mode:normal!important;filter:none!important;background:#f1eee5!important;object-fit:contain!important
+}
+.photo-card img{height:310px!important;padding:14px!important}
+.model-card-image{background:#f1eee5!important;padding:0!important;height:255px}
+.model-card-image img{background:#f1eee5!important;padding:12px;mix-blend-mode:normal!important;filter:none!important}
+.model-name-button{overflow:hidden}
+.model-name-copy{padding:16px}
+.model-title{color:#f5e6c5!important}
+.model-price{color:#d6b779!important}
+.catalog-tabs{gap:9px}
+.catalog-tab{border-color:#65583e;background:#111812;padding:13px 21px}
+.catalog-tab.active{background:linear-gradient(120deg,#e5d0a0,#a9854c);color:#17130b}
+.model-shelf-tools input,.model-shelf-tools select{min-height:48px;border:1px solid #756342;background:#111812;color:#f3eddf;padding:12px}
+.model-directory-card .model-photo-link{min-height:230px;background:#f1eee5!important;padding:0!important}
+.model-directory-card .directory-official-photo{height:230px!important;background:#f1eee5!important;padding:12px!important;mix-blend-mode:normal!important;filter:none!important}
+.model-directory-card .directory-photo-credit{background:#111812e8;padding:7px 10px}
+.photo-card-copy{padding:18px}
+.photo-card-copy strong{font-size:23px}
+.photo-card-copy .primary{margin-top:16px}
+#headerSearchStatus{color:#e4d0a4}
+.header-search-status{margin:7px 0 0;font-size:10px;color:#d8c18e;letter-spacing:.06em}
+.catalog-card[hidden],.model-directory-card[hidden]{display:none!important}
+@media(max-width:760px){
+ .top{gap:12px}.header-search{order:3;max-width:none;flex:1 1 100%}
+ .hero{min-height:510px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .photo-card img{height:235px!important;padding:9px!important}
+ .model-card-image{height:185px}
+ .model-directory-card .model-photo-link{min-height:180px}
+ .model-directory-card .directory-official-photo{height:180px!important}
+}
+@media(max-width:480px){
+ .photo-grid{gap:9px}.photo-card img{height:195px!important;padding:6px!important}
+ .photo-card-copy{padding:12px}.photo-card-copy strong{font-size:18px}
+ .model-card-image{height:160px}
+ .model-name-button img{height:160px!important}
+ .hero h1{font-size:clamp(52px,14vw,70px)}
+}
+
 </style>
 </head>
 <body>
@@ -2995,9 +3054,9 @@ function renderBrandModelShelf(){
 }
 shelfBrand.addEventListener('change',renderBrandModelShelf);shelfSearch.addEventListener('input',renderBrandModelShelf);renderBrandModelShelf();
 const headerWatchSearch=document.getElementById('headerWatchSearch');
-const mainCatalogueCards=[...document.querySelectorAll('.model-directory-card')];
-const headerSearchStatus=document.createElement('p');headerSearchStatus.className='note';headerSearchStatus.setAttribute('role','status');headerSearchStatus.setAttribute('aria-live','polite');headerWatchSearch.parentElement.insertAdjacentElement('afterend',headerSearchStatus);
-function runHeaderWatchSearch(){
+const mainCatalogueCards=[...document.querySelectorAll('.catalog-card')];
+const headerSearchStatus=document.createElement('p');headerSearchStatus.className='header-search-status';headerSearchStatus.setAttribute('role','status');headerSearchStatus.setAttribute('aria-live','polite');headerWatchSearch.parentElement.insertAdjacentElement('afterend',headerSearchStatus);
+function applyHeaderWatchSearch(scrollToResults){
  const q=(headerWatchSearch.value||'').trim().toLowerCase();
  let visible=0;
  mainCatalogueCards.forEach(card=>{
@@ -3008,22 +3067,13 @@ function runHeaderWatchSearch(){
  });
  shelfSearch.value=headerWatchSearch.value;renderBrandModelShelf();
  const shelfCount=document.querySelectorAll('#brandModelSections .model-name-button').length;
- headerSearchStatus.textContent=q?(visible+shelfCount)+' matching catalogue entries found.':'Showing all catalogue entries.';
- document.getElementById(visible?'order':'brand-model-shelf').scrollIntoView({behavior:'smooth',block:'start'});
+ headerSearchStatus.textContent=q?(visible+shelfCount)+' matching results across collections and model references.':'Showing all watch collections and references.';
+ if(scrollToResults)document.getElementById('watch-inspiration').scrollIntoView({behavior:'smooth',block:'start'});
 }
-headerWatchSearch.addEventListener('input',()=>{
- const q=(headerWatchSearch.value||'').trim().toLowerCase();
- mainCatalogueCards.forEach(card=>{
-  const brand=(card.dataset.brand||'').toLowerCase();
-  const model=card.querySelector('.photo-card-copy strong')?.textContent?.trim()||'';
-  card.hidden=!!q&&!(brand+' '+model).toLowerCase().includes(q);
- });
- shelfSearch.value=headerWatchSearch.value;renderBrandModelShelf();
- const count=mainCatalogueCards.filter(card=>!card.hidden).length+document.querySelectorAll('#brandModelSections .model-name-button').length;
- headerSearchStatus.textContent=q?count+' matching catalogue entries found.':'Showing all catalogue entries.';
-});
-document.getElementById('headerSearchGo').addEventListener('click',runHeaderWatchSearch);
-headerWatchSearch.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();runHeaderWatchSearch();}});
+headerWatchSearch.addEventListener('input',()=>applyHeaderWatchSearch(false));
+document.getElementById('headerSearchGo').addEventListener('click',()=>applyHeaderWatchSearch(true));
+headerWatchSearch.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();applyHeaderWatchSearch(true);}});
+
 
 const brandSelect=document.getElementById('variantBrand');
 brandSelect.innerHTML=Object.keys(modelOptions).map(name=>'<option value="'+name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+name+'</option>').join('');
