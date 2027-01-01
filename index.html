@@ -146,6 +146,25 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 .collection-index span{font-size:11px;color:#aab4aa;line-height:1.8}
 @media(max-width:600px){.collection-index{grid-template-columns:1fr}.catalog-tab{padding:11px 13px}}
 
+
+.floating-cart{position:fixed;left:16px;bottom:16px;z-index:50;font-family:'DM Sans',Arial,sans-serif}
+.floating-cart-toggle{display:flex;align-items:center;gap:10px;background:#c8a66a;color:#14130f;border:1px solid #f0dba9;padding:13px 17px;font-size:10px;font-weight:700;letter-spacing:.14em;box-shadow:0 8px 30px #0009;cursor:pointer}
+.floating-cart-toggle b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#171b16;color:#f3e3bd;font-size:11px}
+.cart-glyph{font-size:17px}
+.cart-drawer{position:absolute;left:0;bottom:58px;width:min(360px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:#101612;border:1px solid #8e7447;box-shadow:0 18px 60px #000b;padding:17px}
+.cart-drawer-head{display:flex;align-items:center;justify-content:space-between;color:var(--gold2);letter-spacing:.15em;font-size:12px;margin-bottom:12px}
+.cart-drawer-head button{background:none;border:0;color:#eee;font-size:24px;cursor:pointer}
+.cart-drawer-items{font-size:11px;color:#ddd;line-height:1.6}
+.cart-line{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #29302d}
+.cart-line button{background:transparent;border:1px solid #665332;color:#e7d5ac;padding:5px 8px;font-size:9px}
+.cart-checkout{width:100%;margin-top:14px}
+.variant-request{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 20px;padding:15px;border:1px solid #354138;background:#101612}
+.variant-request label{display:block;color:#c8c0ad;font-size:9px;letter-spacing:.1em;margin-bottom:6px}
+.variant-request select,.variant-request input{width:100%;background:#090d0b;color:#eee;border:1px solid #465044;padding:10px;font-size:11px;min-width:0}
+.variant-request .variant-wide{grid-column:span 2}
+.variant-request button{grid-column:1/-1}
+@media(max-width:650px){.variant-request{grid-template-columns:1fr 1fr}.variant-request .variant-wide{grid-column:span 2}.floating-cart{left:10px;bottom:10px}}
+
 </style>
 </head>
 <body>
@@ -175,6 +194,16 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 <section class="photo-gallery" id="watch-inspiration">
  <div class="photo-gallery-head"><div class="kicker">THE TIME CRAFT WATCH SHOP</div><h2>Browse the watch collections.</h2>
  <p>Switch between brands to browse official reference photography. Choose a model to add it to your TIME CRAFT order request. Exact reference, availability, condition and final price are confirmed before any sale.</p></div>
+
+ <div class="variant-request" aria-label="Request a specific watch variant">
+  <div><label for="variantBrand">BRAND</label><select id="variantBrand"><option value="Rolex">Rolex</option><option value="Seiko">Seiko</option><option value="G-SHOCK">G-SHOCK</option></select></div>
+  <div class="variant-wide"><label for="variantModel">MODEL / COLLECTION / REFERENCE</label><input id="variantModel" list="modelSuggestions" placeholder="Enter exact model or reference"></div>
+  <datalist id="modelSuggestions"></datalist>
+  <div><label for="variantSize">SIZE / CASE SIZE</label><input id="variantSize" placeholder="e.g. 40 mm"></div>
+  <div><label for="variantColor">COLOR / DIAL</label><input id="variantColor" placeholder="e.g. blue dial"></div>
+  <button type="button" class="primary" id="addVariant">ADD THIS VARIANT TO CART</button>
+  <p class="note variant-wide">Enter the exact variant you want. We verify whether that size and color are offered for the selected reference before confirming.</p>
+ </div>
  <div class="catalog-tabs" role="tablist" aria-label="Watch brands">
   <button class="catalog-tab active" type="button" data-filter="all" role="tab" aria-selected="true">ALL BRANDS</button>
   <button class="catalog-tab" type="button" data-filter="rolex" role="tab" aria-selected="false">ROLEX</button>
@@ -359,6 +388,40 @@ document.querySelectorAll('.catalog-tab').forEach(tab=>tab.addEventListener('cli
  document.querySelectorAll('.catalog-card').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.brand!==filter;});
 }));
 
+
+/* TIME CRAFT FLOATING CART + VARIANT REQUEST */
+const cartToggle=document.getElementById('cartToggle');
+const cartDrawer=document.getElementById('cartDrawer');
+function showCart(open){cartDrawer.hidden=!open;cartToggle.setAttribute('aria-expanded',String(open));}
+cartToggle.addEventListener('click',()=>showCart(cartDrawer.hidden));
+document.getElementById('cartClose').addEventListener('click',()=>showCart(false));
+function drawCart(){
+ document.getElementById('cartCount').textContent=String(orderCart.length);
+ const box=document.getElementById('cartDrawerItems');
+ if(!orderCart.length){box.textContent='Your cart is empty.';return;}
+ box.innerHTML=orderCart.map((item,i)=>'<div class="cart-line"><span>'+String(item).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span><button type="button" data-cart-remove="'+i+'">REMOVE</button></div>').join('');
+ box.querySelectorAll('[data-cart-remove]').forEach(b=>b.addEventListener('click',()=>{orderCart.splice(Number(b.dataset.cartRemove),1);renderOrderCart();}));
+}
+const oldRenderOrderCart=renderOrderCart;
+renderOrderCart=function(){oldRenderOrderCart();drawCart();};
+document.getElementById('cartCheckout').addEventListener('click',()=>{showCart(false);document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});});
+document.querySelectorAll('.add-to-order').forEach(b=>{b.textContent='ADD TO CART';});
+const modelOptions={
+ 'Rolex':['Air-King','Cosmograph Daytona','Datejust','Lady-Datejust','Day-Date','Deepsea','Explorer','Explorer II','GMT-Master II','Land-Dweller','Oyster Perpetual','Sea-Dweller','Sky-Dweller','Submariner','Yacht-Master','Yacht-Master II','1908','Padellone'],
+ 'Seiko':['King Seiko','Prospex','Presage','Astron','Seiko 5 Sports','Power Design Project','Coutura','Diamond Collection'],
+ 'G-SHOCK':['MR-G','MT-G','Full Metal','G-STEEL','Master of G','G-SHOCK Move','2100 Series','5600 / 5000 Series','110 Series','6900 Series','Limited Editions','Women']
+};
+const brandSelect=document.getElementById('variantBrand');
+function refreshModelSuggestions(){document.getElementById('modelSuggestions').innerHTML=modelOptions[brandSelect.value].map(x=>'<option value="'+x.replace(/"/g,'&quot;')+'">').join('');}
+brandSelect.addEventListener('change',refreshModelSuggestions);refreshModelSuggestions();
+document.getElementById('addVariant').addEventListener('click',()=>{
+ const brand=brandSelect.value,model=document.getElementById('variantModel').value.trim();
+ const size=document.getElementById('variantSize').value.trim(),color=document.getElementById('variantColor').value.trim();
+ if(!model){document.getElementById('variantModel').focus();return;}
+ orderCart.push([brand,model,size?'Size: '+size:'',color?'Color/dial: '+color:''].filter(Boolean).join(' — '));
+ renderOrderCart();showCart(true);
+});
+
 /* TIME CRAFT ORDER REQUEST CART */
 const orderCart=[];
 function renderOrderCart(){
@@ -440,5 +503,15 @@ document.getElementById('customForm').addEventListener('submit',async e=>{
  if(sent)e.target.reset();
 });
 </script>
+
+<div class="floating-cart" id="floatingCart">
+ <button class="floating-cart-toggle" id="cartToggle" type="button" aria-expanded="false" aria-controls="cartDrawer"><span class="cart-glyph">▣</span><span>MY CART</span><b id="cartCount">0</b></button>
+ <div class="cart-drawer" id="cartDrawer" hidden>
+  <div class="cart-drawer-head"><strong>YOUR CART</strong><button type="button" id="cartClose" aria-label="Close cart">×</button></div>
+  <div id="cartDrawerItems" class="cart-drawer-items">Your cart is empty.</div>
+  <button type="button" class="primary cart-checkout" id="cartCheckout">CONTINUE TO ORDER REQUEST</button>
+  <p class="note">This is an enquiry cart, not a payment checkout. TIME CRAFT confirms stock, exact variant, condition and price before accepting an order.</p>
+ </div>
+</div>
 </body>
 </html>
