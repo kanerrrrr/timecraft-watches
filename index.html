@@ -704,7 +704,7 @@ renderOrderCart=function(){oldRenderOrderCart();drawCart();};
 document.querySelectorAll('.quick-add-watch').forEach(button=>button.addEventListener('click',()=>{
  const product=button.dataset.product||'';
  orderCart.push(product);renderOrderCart();drawCart();button.textContent='ADDED';setTimeout(()=>button.textContent='ADD TO CART',1100);
- const match=product.match(/^(Casio|G-SHOCK)\\s+(.+)$/);
+ const match=product.match(/^(Casio|G-SHOCK)\s+(.+)$/);
  if(match){
   const model=match[2].replace('AE-1200WH-1AV','AE-1200WH-1A').replace('DW-5600UE-1','DW-5600');
   showWatchDetail(match[1],model);
