@@ -3009,7 +3009,7 @@ function runHeaderWatchSearch(){
  shelfSearch.value=headerWatchSearch.value;renderBrandModelShelf();
  const shelfCount=document.querySelectorAll('#brandModelSections .model-name-button').length;
  headerSearchStatus.textContent=q?(visible+shelfCount)+' matching catalogue entries found.':'Showing all catalogue entries.';
- document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById(visible?'order':'brand-model-shelf').scrollIntoView({behavior:'smooth',block:'start'});
 }
 headerWatchSearch.addEventListener('input',()=>{
  const q=(headerWatchSearch.value||'').trim().toLowerCase();
