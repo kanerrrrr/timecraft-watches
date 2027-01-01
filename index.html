@@ -163,15 +163,15 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
  <section class="viewer">
   <div class="viewer-head"><span class="kicker">WATCH CONCEPT PREVIEW</span><span class="live">● ORIGINAL CSS ARTWORK</span></div>
   <div id="stage">
-   <div id="watchModel" role="img" aria-label="Original CSS illustration of a TIME CRAFT watch concept">
-    <div class="watch-illustration"><div class="watch-strap"></div><div class="watch-face"><span class="watch-mark">TIME CRAFT</span><span class="watch-hands"></span></div><span class="watch-pin"></span></div>
+   <div id="watchModel">
+    <div class="preview-empty"><strong>Real watches. Real photography.</strong><p>Authentic product photos will appear here. No AI images, mockups or illustrations.</p></div>
    </div>
-   <div class="stage-label">TIME CRAFT / DESIGN LAB 01</div><div class="stage-hint">CONCEPT ILLUSTRATION · NO PRODUCT PHOTO</div>
+   <div class="stage-label">TIME CRAFT / DESIGN LAB 01</div><div class="stage-hint">WAITING FOR AUTHENTIC WATCH PHOTOS</div>
   </div>
   <div class="viewer-controls">
    <button class="soft active" id="spinBtn">AUTO ROTATE</button><button class="soft" id="frontBtn">FRONT VIEW</button><button class="soft" id="sideBtn">SIDE VIEW</button><button class="soft" id="resetBtn">RESET</button>
   </div>
-  <p class="disclaimer" style="padding:0 16px 12px">This is an original CSS illustration, not a photograph or a product render. Builder choices are saved in your design brief and do not alter this illustration.</p>
+  <p class="disclaimer" style="padding:0 16px 12px">No product image is displayed until genuine watch photography is added. Builder choices are saved in your design brief.</p>
  </section>
 
  <section class="builder">
@@ -223,7 +223,7 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#080a09;color:#f3f1eb}
 <section class="below" id="atelier-faq">
  <div class="kicker">GOOD TO KNOW</div><h2>Before we make time.</h2>
  <div class="faq-list">
-  <details><summary>Does the 3D preview update with every selection?</summary><p>The preview is an original CSS illustration, not a photograph or product render. Your selected components are captured in the specification, but do not change the illustration.</p></details>
+  <details><summary>Does the 3D preview update with every selection?</summary><p>The preview will use genuine watch photography only. Your selected components are captured in the specification.</p></details>
   <details><summary>Are the displayed parts guaranteed to fit?</summary><p>No. Movement, case, dial, hands, crystal and bracelet compatibility must be checked against supplier technical drawings before any purchase or build is confirmed.</p></details>
   <details><summary>Does sending a design mean I've placed an order?</summary><p>No. It sends a design enquiry only. TIME CRAFT must confirm availability, sourcing, pricing, feasibility and timing separately before an order can be accepted.</p></details>
   <details><summary>Is TIME CRAFT affiliated with Casio or G-SHOCK?</summary><p>No. TIME CRAFT is an independent customization concept and is not affiliated with, endorsed by or sponsored by Casio.</p></details>
@@ -304,27 +304,11 @@ document.getElementById('shareBtn').addEventListener('click',async()=>{
  }catch(e){}
 });
 
-let spinning=true;
-spinBtn.addEventListener('click',()=>{
- spinning=!spinning;
- stage.querySelector('.watch-illustration').style.animation=spinning?'watchTurn 7s ease-in-out infinite':'none';
- spinBtn.classList.toggle('active',spinning);
-});
-document.getElementById('frontBtn').addEventListener('click',()=>{
- stage.classList.remove('side-view');stage.classList.add('front-view');
- stage.querySelector('.watch-illustration').style.animation='none';
- spinning=false;spinBtn.classList.remove('active');
-});
-document.getElementById('sideBtn').addEventListener('click',()=>{
- stage.classList.remove('front-view');stage.classList.add('side-view');
- stage.querySelector('.watch-illustration').style.animation='none';
- spinning=false;spinBtn.classList.remove('active');
-});
-document.getElementById('resetBtn').addEventListener('click',()=>{
- stage.classList.remove('side-view','front-view');
- stage.querySelector('.watch-illustration').style.animation='watchTurn 7s ease-in-out infinite';
- spinning=true;spinBtn.classList.add('active');
-});
+spinBtn.disabled=true;
+spinBtn.textContent='PHOTO PREVIEW';
+document.getElementById('frontBtn').disabled=true;
+document.getElementById('sideBtn').disabled=true;
+document.getElementById('resetBtn').disabled=true;
 /* CUSTOMER EMAIL ENQUIRIES */
 const contactEmail='rubiokane03@gmail.com';
 async function sendEnquiry(subject,body,name,email,button,status){
