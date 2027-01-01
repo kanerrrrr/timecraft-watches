@@ -290,13 +290,69 @@ footer{border-color:#c9aa7022;color:#92998e}
 .model-name-copy .model-price-link{font-size:8px;letter-spacing:.08em;color:#c9aa70;text-decoration:none;margin-top:3px}
 .model-name-copy .model-price-link:hover{color:#f0dfb8;text-decoration:underline}
 .price-guide-disclosure{max-width:850px;margin:0 auto 22px;padding:14px 16px;border:1px solid #5a4a30;background:#151810;color:#b7b8a9;font-size:10px;line-height:1.8;text-align:center}
+
+/* TIME CRAFT — unified editorial product-card treatment */
+#brand-model-shelf{scroll-margin-top:105px}
+#watch-inspiration{scroll-margin-top:105px}
+#custom{scroll-margin-top:105px}
+.top{gap:20px}
+.nav{align-items:center;justify-content:flex-end}
+.nav a{padding:10px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:var(--gold)}
+.model-brand-section{border:0;border-top:1px solid #b99a613d;background:transparent;margin:34px 0 46px;padding:22px 0 0}
+.model-brand-head{padding:0 2px 14px;border-bottom:1px solid #b99a6130;margin-bottom:17px}
+.model-brand-head h3{font-size:clamp(23px,3vw,31px);letter-spacing:-.025em}
+.model-brand-head a{padding:10px 13px;border:1px solid #8e754d;text-transform:uppercase;transition:.2s}
+.model-brand-head a:hover{background:#252218;border-color:var(--gold2)}
+.model-name-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.model-name-button{position:relative;border:1px solid #303b31;background:linear-gradient(160deg,#151c16,#0b100c);box-shadow:0 12px 32px #0003;transition:transform .28s,border-color .28s,box-shadow .28s}
+.model-name-button:hover{transform:translateY(-5px);border-color:#c9aa70;box-shadow:0 20px 48px #0007}
+.model-name-button img{height:245px;object-fit:contain;padding:18px;background:linear-gradient(145deg,#f1f0e9,#d7d5cc)}
+.model-name-copy{gap:9px;padding:17px;min-height:210px}
+.model-name-copy .model-action{font-size:8px;letter-spacing:.18em;color:#bda779}
+.model-name-copy .model-title{font-size:19px;line-height:1.25;min-height:2.5em}
+.model-name-copy .model-price{font-size:12px;line-height:1.55;color:#f0dfb8}
+.model-name-copy .model-photo-note{font-size:9px;line-height:1.6;color:#9da69b}
+.model-name-copy .model-price-link{font-size:8px;letter-spacing:.1em;margin-top:auto;padding-top:5px}
+.model-shelf-tools{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;max-width:850px;margin:0 auto 26px}
+.model-shelf-tools input,.model-shelf-tools select{width:100%;min-width:0;min-height:48px;padding:12px 14px;color:#eee;background:#0b100c;border:1px solid #59614f;border-radius:0;font-size:11px}
+.model-shelf-tools input:focus,.model-shelf-tools select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.catalog-tabs{position:relative;z-index:1;gap:7px;margin-bottom:28px}
+.catalog-tab{padding:12px 15px;font-size:9px;letter-spacing:.13em}
+.catalog-tab.active{box-shadow:inset 0 -2px 0 var(--gold2)}
+.model-photo-fallback{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;height:245px;background:linear-gradient(145deg,#1b241d,#0b100c);color:#bda779;text-align:center;font-size:9px;letter-spacing:.18em}
+.model-photo-fallback:before{content:"";width:38px;height:1px;background:#bda779}
+@media(max-width:760px){
+ .nav{gap:12px}
+ .model-name-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .model-name-button img{height:190px;padding:12px}
+ .model-name-copy{padding:13px;min-height:205px}
+ .model-name-copy .model-title{font-size:16px}
+ .model-shelf-tools{grid-template-columns:1fr}
+ .model-photo-fallback{height:190px}
+}
+@media(max-width:480px){
+ .top{padding:13px 15px}
+ .nav{width:100%;justify-content:flex-start;gap:15px;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 7px;scrollbar-width:thin}
+ .nav a{font-size:8px}
+ .model-brand-section{margin:25px 0 35px;padding-top:17px}
+ .model-name-grid{gap:8px}
+ .model-name-button img{height:150px;padding:8px}
+ .model-name-copy{padding:10px;min-height:205px;gap:7px}
+ .model-name-copy .model-title{font-size:14px}
+ .model-name-copy .model-price{font-size:10px}
+ .model-name-copy .model-photo-note{font-size:8px}
+ .model-photo-fallback{height:150px}
+ .catalog-tab{padding:10px 12px}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
  <div class="brand">TIME CRAFT<small>INDEPENDENT WATCH ATELIER</small></div>
  <nav class="nav">
-  <a href="#builder">WATCH BUILDER</a><a href="#watch-inspiration">SHOP WATCHES</a><a href="#gshock">G-SHOCK</a><a href="#order">MY ORDER</a><a href="#contact">CONTACT</a>
+  <a href="#builder">WATCH BUILDER</a><a href="#watch-inspiration">SHOP WATCHES</a><a href="#custom">CUSTOM BUILDS</a><a href="#gshock">G-SHOCK</a><a href="#order">MY ORDER</a><a href="#contact">CONTACT</a>
  </nav>
 </header>
 
@@ -369,7 +425,7 @@ footer{border-color:#c9aa7022;color:#92998e}
  
  <section class="brand-model-shelf" id="brand-model-shelf">
   <div class="photo-gallery-head"><div class="kicker">THE EXPANDED TIME CRAFT CATALOG</div><h2>Explore 420+ watch references.</h2>
-  <p>Browse model and collection references by brand. Each card shows a real representative watch photograph, with the exact model photo confirmed on request. Prices are shown as “Price on request” rather than guessed; exact reference, size, color, authenticity and availability are verified before an order is accepted.</p></div>
+  <p>Browse model and collection references by brand. Each card shows a real representative watch photograph, with the exact model photo confirmed on request. Each card uses a real representative brand photograph, not a fabricated model-specific image. Where an exact model price is not published here, the card shows a brand retail guide. All prices are negotiable and the exact reference, size, color, authenticity and availability are verified before an order is accepted.</p></div>
   <div class="model-shelf-tools"><input id="modelShelfSearch" type="search" placeholder="Search all brands and watch models" aria-label="Search watch models"><select id="modelShelfBrand" aria-label="Filter by brand"><option value="all">ALL 14 BRANDS</option></select></div>
   <div id="brandModelSections"></div>
   <p class="photo-credit">For current product photography, exact references and live collections, use the official brand catalogs linked in each section. TIME CRAFT is independent and is not affiliated with or endorsed by the listed brands.</p>
@@ -589,7 +645,8 @@ const oldRenderOrderCart=renderOrderCart;
 renderOrderCart=function(){oldRenderOrderCart();drawCart();};
 document.querySelectorAll('.quick-add-watch').forEach(button=>button.addEventListener('click',()=>{
  orderCart.push(button.dataset.product);renderOrderCart();drawCart();button.textContent='ADDED';setTimeout(()=>button.textContent='ADD TO CART',1100);
-}));\ndocument.getElementById('cartCheckout').addEventListener('click',()=>{showCart(false);document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});});
+}));
+document.getElementById('cartCheckout').addEventListener('click',()=>{showCart(false);document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});});
 document.querySelectorAll('.add-to-order').forEach(b=>{b.textContent='ADD TO CART';});
 const modelOptions={
   "Rolex": [
@@ -1084,7 +1141,7 @@ function renderBrandModelShelf(){
   const grid=document.createElement('div');grid.className='model-name-grid';
   matches.forEach(model=>{
    const button=document.createElement('button');button.type='button';button.className='model-name-button';button.dataset.brand=brand;button.dataset.model=model;
-   const photo=document.createElement('img');photo.src=brandImages[brand]||'';photo.alt=brand+' representative watch photograph';photo.loading='lazy';photo.onerror=()=>{photo.style.display='none';};
+   const photo=document.createElement('img');photo.src=brandImages[brand]||'';photo.alt=brand+' representative watch photograph';photo.loading='lazy';photo.onerror=()=>{const fallback=document.createElement('div');fallback.className='model-photo-fallback';fallback.textContent=brand+' · AUTHENTIC PHOTO ON REQUEST';photo.replaceWith(fallback);};
    const copy=document.createElement('div');copy.className='model-name-copy';
    const label=document.createElement('span');label.className='model-action';label.textContent='ADD TO ORDER REQUEST';
    const title=document.createElement('strong');title.className='model-title';title.textContent=model;
